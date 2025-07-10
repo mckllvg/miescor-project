@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('requests', function (Blueprint $table) {
+        Schema::create('w_b_s', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('personnelno');
+            $table->string('project_name');
+            $table->string('project_desc');
             $table->string('wbs');
-            $table->string('position');
+            $table->string('created_by');
+            $table->string('updated_by');
             $table->timestamps();
         });
     }
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('requests');
+        Schema::dropIfExists('w_b_s');
     }
 };
