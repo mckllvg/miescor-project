@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
             $table->string('position');
+            $table->string('position_desc')->nullable();
             $table->timestamps();
         });
     }

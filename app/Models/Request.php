@@ -4,20 +4,31 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Request extends Model
 {
 
     protected $fillable = [
+        'user_id',
         'name',
-        'personnelno',
-        'wbs',
-        'position'
+        'email',
+        'position_id',
+        'wbs_id',
+        'costcenter_id',
+        'approver_id',
+        'status',
 
     ];
 
-    public function position(): HasMany
+    public function position(): BelongsTo
     {
-        return $this->hasMany(Position::class);
+        return $this->belongsTo(Position::class);
     }
+
+     public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
 }
