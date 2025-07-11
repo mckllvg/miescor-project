@@ -23,4 +23,10 @@ class CreateRequest extends CreateRecord
             ->title('Request has been created')
             ->body('The request has been created successfully.');
     }
+
+     protected function afterCreate(): void
+    {
+        // Runs after the form fields are saved to the database.
+    }
+
 }
