@@ -21,7 +21,14 @@ class RequestResource extends Resource
 {
     protected static ?string $model = Request::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-folder-plus';
+
+    protected static ?string $navigationGroup = 'Request Management';
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
 
     public static function form(Form $form): Form
     {
@@ -82,9 +89,7 @@ class RequestResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('position.position')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('status')
-                    ->sortable()
-                    ->searchable(),
+                    
             ])
             ->filters([
                 //
