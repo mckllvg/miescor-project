@@ -1,128 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Hire TAR Approval: New Contract Request</title>
-    <style type="text/css">
-        body {
-            margin: 0;
-            padding: 0;
-            -webkit-text-size-adjust: 100%;
-            -ms-text-size-adjust: 100%;
-            font-family: Arial, sans-serif;
-            background-color: #f7f7f7;
-        }
-        table, td {
-            border-collapse: collapse;
-            mso-table-lspace: 0pt;
-            mso-table-rspace: 0pt;
-        }
-        img {
-            border: 0;
-            height: auto;
-            line-height: 100%;
-            outline: none;
-            text-decoration: none;
-            -ms-interpolation-mode: bicubic;
-        }
-        .employee-name,
-        .requested-by-name {
-            font-weight: bold;
-            color: #333333;
-        }
-        .contact-link {
-             color: #007bff;
-             text-decoration: none;
-        }
-         .contact-link:hover {
-             text-decoration: underline;
-         }
-
-        @media screen and (max-width: 600px) {
-             .email-container {
-                 width: 100% !important;
-             }
-             .content-cell {
-                 padding: 20px !important;
-             }
-             .body-text {
-                font-size: 12px !important;
-             }
-        }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAP Access Request Approved</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4CAF50; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }
+        .details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #4CAF50; }
+        .action-btn { display: inline-block; padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px; margin: 10px 0; }
     </style>
-    </head>
-<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f7f7f7;">
-
-    <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #f7f7f7;">
-        <tr>
-            <td align="center" style="padding: 40px 20px;"> <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); text-align: left;">
-                    <tr>
-                        <td class="content-cell" style="padding: 30px; text-align: left;">
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-                                <tr>
-                                    <td style="text-align: left; padding-bottom: 10px;">
-                                        <img src="{{ $message->embed(public_path() . '/images/miescor/miescor_logo.png') }}" alt="MIESCOR Logo"
-                                            style="height: auto; max-height: 30px; display: block; outline: none; text-decoration: none; border: 0;">
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-                                <tr>
-                                     <td style="padding: 20px 0;"> <div style="border-top: 1px solid #e0e0e0; height: 1px; line-height: 1px; font-size: 1px;">&nbsp;</div>
-                                     </td>
-                                </tr>
-                             </table>
-
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-                                <tr>
-                                    <td style="text-align: left;">
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                             Dear <span class="employee-name">{{ $SAPRecord->tar_lead?->user?->name }}</span>,
-                                        </p>
-
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                             You have 1 PROJECT HIRE contract for review and approval. You have 28 days upon receipt of this notice to approve or reject
-                                             the contract for approval. If you will REJECT, please ensure that there are REMARKS to justify the rejection of contract.
-                                        </p>
-                                        
-                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0"
-                                            style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; margin: 20px 0 0 0;">
-                                            <tr>
-                                                <td align="left"
-                                                    style="border-radius: 4px; background-color: #f97316;">
-                                                    <a href="{{ url('/admin/requests/' . $SAPRecord->id . '/approval') }}"
-                                                        class="button"
-                                                        style="display: inline-block; background-color: #f97316; color: #ffffff; padding: 12px 24px; border-radius: 4px; font-size: 16px; font-weight: bold; text-decoration: none;">
-                                                        Approve Request
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </table>
-
-                                        <p style="font-size: 16px; color: #333333; margin-top: 10px; padding: 0; line-height: 1.5;">
-                                             Please process this request at your earliest convenience.
-                                        </p>
-
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            Thank you.
-                                        </p>
-
-
-                                        <p class="body-text" style="font-size: 14px; color: #666666; margin: 25px 0 0 0; padding: 0; font-family: Arial, sans-serif; line-height: 1.5;">
-                                             If you encounter any technical issues with this notification or the employee portal, please contact our
-                                             <a href="mailto:ict.servicedesk@miescor.ph" class="contact-link">ICT Service Desk</a>.
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SAP Access Request Approved</h1>
+        </div>
+        
+        <div class="content">
+            <p>Hello SAP Basis Team,</p>
+            
+            <p>A new SAP access request has been approved and requires your attention for processing.</p>
+            
+            <div class="details">
+                <h3>Request Details:</h3>
+                <p><strong>Employee:</strong> {{ $request->user->name ?? 'N/A' }}</p>
+                <p><strong>Email:</strong> {{ $request->email ?? 'N/A' }}</p>
+                <p><strong>Personnel Number:</strong> {{ $request->personnel_no ?? 'N/A' }}</p>
+                <p><strong>Position:</strong> {{ $request->position->position ?? 'N/A' }}</p>
+                <p><strong>Cost Center:</strong> {{ $request->costcenter_id ?? 'N/A' }}</p>
+                <p><strong>WBS:</strong> {{ $request->wbs_id ?? 'N/A' }}</p>
+                <p><strong>Approved By:</strong> {{ $request->approver->name ?? 'N/A' }}</p>
+                <p><strong>Approved At:</strong> {{ $request->approved_at ? $request->approved_at->format('M d, Y H:i') : 'N/A' }}</p>
+                @if($request->approval_notes)
+                    <p><strong>Notes:</strong> {{ $request->approval_notes }}</p>
+                @endif
+            </div>
+            
+            <p>Please process this request in SAP and update the status accordingly.</p>
+            
+            <p>Best regards,<br>
+            MIESCOR Request System</p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated message from the MIESCOR Request Management System.</p>
+        </div>
+    </div>
 </body>
 </html>

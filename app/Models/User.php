@@ -39,7 +39,7 @@ class User extends Authenticatable
         'title',    
         'created_by',
         'updated_by',
-
+        'role',
     ];
 
     /**

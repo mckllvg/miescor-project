@@ -2,11 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\LazyCollection;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\LazyCollection;
 
 class UserSeeder extends Seeder
 {
@@ -16,12 +17,15 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         DB::disableQueryLog();
-        LazyCollection::make(function () {
-            $file = fopen(database_path('seeders/Data/users.csv'), 'r');
+        
+        $file = fopen(database_path('seeders/Data/users.csv'), 'r');
+        
+        // Skip the header row
+        fgetcsv($file, 4096);
+        
+        LazyCollection::make(function () use ($file) {
             while (($line = fgetcsv($file, 4096)) !== false) {
-                $dataString = implode(',', $line);
-                $row = explode(',', $dataString);
-                yield $row;
+                yield $line;
             }
             fclose($file);
         })
@@ -31,25 +35,67 @@ class UserSeeder extends Seeder
                     return [
                         'id' => $line[0],
                         'personnel_no' => $line[1] ?? null,
-                        'name' => $line[2],
+                        'name' => $line[2] ?? null,
                         'first_name' => $line[3] ?? null,
                         'middle_name' => $line[4] ?? null,
                         'last_name' => $line[5] ?? null,
                         'email' => $line[6] ?? null,
-                        'sub_area' => $line[7],
-                        'organizational_unit' => $line[8],
-                        'employee_group' => $line[9],
-                        'position_name' => $line[10],
-                        'cost_center' => $line[11],
-                        'cost_center_name' => $line[12],
-                        'start_of_tenure' => $line[13],
-                        'email_verified_at' => $line[14] ? now() : null,
-                        'password' => Hash::make($line[15] ?? 'password'),
-                        'remember_token' => $line[16] ?? null,
-                        'created_at' => now(),
-                        'updated_at' => now(),
+                        'sub_area' => $line[7] ?? null,
+                        'alternative_email' => $line[8] ?? null,
+                        'employee_status' => $line[9] ?? null,
+                        'gender' => $line[10] ?? null,
+                        'title' => $line[11] ?? null,
+                        'organizational_unit' => $line[12] ?? null,
+                        'employee_group' => $line[13] ?? null,
+                        'position_name' => $line[14] ?? null,
+                        'cost_center' => $line[15] ?? null,
+                        'cost_center_name' => $line[16] ?? null,
+                        'start_of_tenure' => $line[17] ?? null,
+                        'email_verified_at' => $line[18] ? now() : null,
+                        'password' => Hash::make($line[19] ?? 'password'),
+                        'avatar_url' => $line[20] ?? null,
+                        'remember_token' => $line[21] ?? null,
+                        'role' => 'user', // Default role for imported users
+                        'created_at' => $line[22] ?? now(),
+                        'updated_at' => $line[23] ?? now(),
                     ];
                 })->toArray());
             });
+
+        // Create additional users with specific roles for testing
+        User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@miescor.ph',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        User::create([
+            'name' => 'John Approver',
+            'email' => 'approver1@miescor.ph',
+            'password' => Hash::make('password'),
+            'role' => 'approver',
+        ]);
+
+        User::create([
+            'name' => 'Jane Approver',
+            'email' => 'approver2@miescor.ph',
+            'password' => Hash::make('password'),
+            'role' => 'approver',
+        ]);
+
+        User::create([
+            'name' => 'SAP Basis Admin',
+            'email' => 'sap.basis@miescor.ph',
+            'password' => Hash::make('password'),
+            'role' => 'sap_basis',
+        ]);
+
+        User::create([
+            'name' => 'SAP Basis User',
+            'email' => 'sap.user@miescor.ph',
+            'password' => Hash::make('password'),
+            'role' => 'sap_basis',
+        ]);
     }
 }

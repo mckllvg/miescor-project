@@ -13,14 +13,19 @@ return new class extends Migration
     {
         Schema::create('requests', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id')->unique();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name')->nullable();
             $table->string('email')->nullable();
-            $table->string('position_id')->nullable();
+            $table->string('personnel_no')->nullable();
+            $table->foreignId('position_id')->nullable()->constrained()->onDelete('set null');
             $table->string('wbs_id')->nullable();
             $table->string('costcenter_id')->nullable();
-            $table->string('approver_id')->nullable();
-            $table->string('status')->nullable();
+            $table->foreignId('approver_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->text('approval_notes')->nullable();
+            $table->timestamp('approved_at')->nullable();
+            $table->timestamp('rejected_at')->nullable();
+            $table->timestamp('sap_processed_at')->nullable();
             $table->timestamps();
         });
     }

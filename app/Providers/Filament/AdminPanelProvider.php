@@ -30,7 +30,11 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
+            ->resources([
+                \App\Filament\Resources\RequestResource::class,
+                \App\Filament\Resources\PositionResource::class,
+                // Add other resources here if needed
+            ])
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Pages\Dashboard::class,
@@ -39,6 +43,8 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
+                \App\Filament\Widgets\RequestStatsWidget::class,
+                \App\Filament\Widgets\LatestRequestsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

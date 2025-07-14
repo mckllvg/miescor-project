@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Request;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -13,29 +14,51 @@ class SAPRequestor extends Mailable
 {
     use Queueable, SerializesModels;
 
-       public $SAPRecord;
+    public $request;
+    public $status;
 
-    public function __construct($SAPRecord)
+    /**
+     * Create a new message instance.
+     */
+    public function __construct(Request $request, $status)
     {
-        $this->SAPRecord = $SAPRecord;
+        $this->request = $request;
+        $this->status = $status;
     }
 
+    /**
+     * Get the message envelope.
+     */
     public function envelope(): Envelope
     {
+        $subject = $this->status === 'approved' 
+            ? 'SAP Access Request Approved' 
+            : 'SAP Access Request Rejected';
+            
         return new Envelope(
-            subject: 'SAP Request Notification',
+            subject: $subject,
         );
     }
 
+    /**
+     * Get the message content definition.
+     */
     public function content(): Content
     {
         return new Content(
-            view: 'mail.SAPRequestor',
+            view: 'Mail.SAPRequestor',
             with: [
-                'SAPRecord' => $this->SAPRecord,]
+                'request' => $this->request,
+                'status' => $this->status,
+            ],
         );
     }
-    
+
+    /**
+     * Get the attachments for the message.
+     *
+     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
+     */
     public function attachments(): array
     {
         return [];

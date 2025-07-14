@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Request;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -13,29 +14,44 @@ class SAPApproval extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $SAPRecord;
+    public $request;
 
-    public function __construct($SAPRecord)
+    /**
+     * Create a new message instance.
+     */
+    public function __construct(Request $request)
     {
-        $this->SAPRecord = $SAPRecord;
+        $this->request = $request;
     }
 
+    /**
+     * Get the message envelope.
+     */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'SAP Approval',
+            subject: 'New SAP Access Request Approved - Action Required',
         );
     }
 
+    /**
+     * Get the message content definition.
+     */
     public function content(): Content
     {
         return new Content(
-            view: 'mail.SAPApproval',
+            view: 'Mail.SAPApproval',
             with: [
-                'SAPRecord' => $this->SAPRecord,]
+                'request' => $this->request,
+            ],
         );
     }
-    
+
+    /**
+     * Get the attachments for the message.
+     *
+     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
+     */
     public function attachments(): array
     {
         return [];

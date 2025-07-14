@@ -3,9 +3,12 @@
 namespace App\Filament\Resources\RequestResource\Pages;
 
 use Filament\Actions;
+use Illuminate\Support\Facades\Mail;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use App\Filament\Resources\RequestResource;
+use App\Mail\SAPApproval;
+
 
 class CreateRequest extends CreateRecord
 {
@@ -24,9 +27,10 @@ class CreateRequest extends CreateRecord
             ->body('The request has been created successfully.');
     }
 
-     protected function afterCreate(): void
+    protected function afterCreate(): void
     {
-        // Runs after the form fields are saved to the database.
+        Mail::to('approver@example.com')->send(
+            new SAPApproval($this->record)
+        );
     }
-
-}
+    }
