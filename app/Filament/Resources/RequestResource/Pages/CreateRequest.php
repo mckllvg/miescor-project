@@ -26,11 +26,4 @@ class CreateRequest extends CreateRecord
             ->title('Request has been created')
             ->body('The request has been created successfully.');
     }
-
-    protected function afterCreate(): void
-    {
-        Mail::to('approver@example.com')->send(
-            new SAPApproval($this->record)
-        );
-    }
     }

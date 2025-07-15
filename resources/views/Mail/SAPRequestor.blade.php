@@ -24,7 +24,7 @@
             <p>Hello {{ $request->user->name ?? 'User' }},</p>
             
             @if($status === 'approved')
-                <p>Your SAP access request has been <span class="status-badge">APPROVED</span> and is now being processed by the SAP Basis team.</p>
+                <p>Your access request has been <span class="status-badge">APPROVED</span> and is now being processed by the IT team.</p>
                 
                 <div class="details">
                     <h3>Request Details:</h3>
@@ -41,10 +41,10 @@
                     @endif
                 </div>
                 
-                <p>The SAP Basis team will process your request and you will receive access to the requested SAP modules once the setup is complete.</p>
+                <p>The IT team will process your request and you will receive access once the setup is complete.</p>
                 
             @else
-                <p>Your SAP access request has been <span class="status-badge">REJECTED</span>.</p>
+                <p>Your access request has been <span class="status-badge">REJECTED</span>.</p>
                 
                 <div class="details">
                     <h3>Request Details:</h3>

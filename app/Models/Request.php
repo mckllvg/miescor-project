@@ -72,9 +72,6 @@ class Request extends Model
             'approved_at' => now(),
         ]);
 
-        // Notify SAP Basis
-        $this->notifySAPBasis();
-        
         // Notify Requestor
         $this->notifyRequestor('approved');
     }
@@ -98,15 +95,7 @@ class Request extends Model
         ]);
     }
 
-    // private function notifySAPBasis()
-    // {
-    //     // Find SAP Basis users (you can customize this logic)
-    //     $sapBasisUsers = User::where('role', 'sap_basis')->get();
-        
-    //     foreach ($sapBasisUsers as $user) {
-    //         Mail::to($user->email)->send(new SAPApproval($this));
-    //     }
-    // }
+
 
     private function notifyRequestor($status)
     {
