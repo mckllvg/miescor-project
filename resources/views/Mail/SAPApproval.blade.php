@@ -21,9 +21,9 @@
         </div>
         
         <div class="content">
-            <p>Hello SAP Basis Team,</p>
+            <p>Hello IT Team,</p>
             
-            <p>A new SAP access request has been approved and requires your attention for processing.</p>
+            <p>A new access request has been approved and requires your attention for processing.</p>
             
             <div class="details">
                 <h3>Request Details:</h3>
@@ -40,7 +40,7 @@
                 @endif
             </div>
             
-            <p>Please process this request in SAP and update the status accordingly.</p>
+            <p>Please process this request and update the status accordingly.</p>
             
             <p>Best regards,<br>
             MIESCOR Request System</p>
