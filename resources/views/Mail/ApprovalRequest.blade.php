@@ -93,6 +93,9 @@
                                             Dear Approver,
                                         </p>
                                         <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                            <strong>Reference Number:</strong> {{ $request->reference_number }}
+                                        </p>
+                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
                                             A new SAP access request has been submitted and requires your approval.
                                         </p>
                                         <p style="font-size: 16px; color: #333333; margin-top: 10px; padding: 0; line-height: 1.5;">
