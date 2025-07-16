@@ -34,6 +34,7 @@
                     <p><strong>Position:</strong> {{ $request->position->position ?? 'N/A' }}</p>
                     <p><strong>Cost Center:</strong> {{ $request->costcenter_id ?? 'N/A' }}</p>
                     <p><strong>WBS:</strong> {{ $request->wbs_id ?? 'N/A' }}</p>
+                    <p><strong>Reference #:</strong> {{ $request->reference_number }}</p>
                     <p><strong>Approved By:</strong> {{ $request->approver->name ?? 'N/A' }}</p>
                     <p><strong>Approved At:</strong> {{ $request->approved_at ? $request->approved_at->format('M d, Y H:i') : 'N/A' }}</p>
                     @if($request->approval_notes)
@@ -54,6 +55,7 @@
                     <p><strong>Position:</strong> {{ $request->position->position ?? 'N/A' }}</p>
                     <p><strong>Cost Center:</strong> {{ $request->costcenter_id ?? 'N/A' }}</p>
                     <p><strong>WBS:</strong> {{ $request->wbs_id ?? 'N/A' }}</p>
+                    <p><strong>Reference #:</strong> {{ $request->reference_number }}</p>
                     <p><strong>Rejected By:</strong> {{ $request->approver->name ?? 'N/A' }}</p>
                     <p><strong>Rejected At:</strong> {{ $request->rejected_at ? $request->rejected_at->format('M d, Y H:i') : 'N/A' }}</p>
                     @if($request->approval_notes)

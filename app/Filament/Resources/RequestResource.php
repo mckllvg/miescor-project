@@ -26,11 +26,9 @@ use Filament\Tables\Actions\ExportBulkAction;
 class RequestResource extends Resource
 {
     protected static ?string $model = Request::class;
-
     protected static ?string $navigationIcon = 'heroicon-o-folder-plus';
-
     protected static ?string $navigationGroup = 'Request Management';
-
+    
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::count();
@@ -63,10 +61,6 @@ class RequestResource extends Resource
                                 }
                             }),
 
-                        Forms\Components\TextInput::make('name')
-                            ->required()
-                            ->maxLength(255)
-                            ->label('Employee Name'),
                         Forms\Components\TextInput::make('email')
                             ->required()
                             ->maxLength(255),
@@ -78,19 +72,38 @@ class RequestResource extends Resource
                             ->options(\App\Models\Position::query()->pluck('position', 'id'))
                             ->searchable()
                             ->required()
-                            ->label('Position'),
+                            ->label('Position')
+                            ->reactive(),
+                        
+                        // Forms\Components\Select::make('role_id')
+                        //     ->label('Role')
+                        //     ->options(function (Forms\Get $get) {
+                        //         $positionId = $get('position_id');
+                        //         if (!$positionId) {
+                        //             return [];
+                        //         }
+                        //         return \App\Models\Role::where('position_id', $positionId)->pluck('name', 'id');
+                        //     })
+                        //     ->required()
+                        //     ->searchable(),
                         Forms\Components\TextInput::make('costcenter_id')
                             ->maxLength(255)
                             ->label('Cost Center'),
                         Forms\Components\TextInput::make('wbs_id')
+                            ->required()
                             ->maxLength(255)
                             ->label('WBS'),
+                        // Forms\Components\TextInput::make('reference_number')
+                        //     ->label('Reference #')
+                        //     ->disabled()
+                        //     ->dehydrated(false),
                         Forms\Components\Select::make('approver_id')
                             ->options(User::where('role', 'approver')->pluck('name', 'id'))
                             ->searchable()
                             ->label('Approver')
                             ->required(),
-                    ])->columns(2),
+                    ]) // <-- Only one closing bracket here for the section
+                    ->columns(2),
             ]);
     }
 
@@ -98,10 +111,14 @@ class RequestResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('reference_number')
+                ->label('Reference Number')
+                ->sortable()
+                ->searchable(),
                 Tables\Columns\TextColumn::make('user.name')
                     ->searchable()
                     ->sortable()
-                    ->label('Employee'),
+                    ->label('Requestor'),
                 Tables\Columns\TextColumn::make('email')
                     ->searchable()
                     ->sortable(),
@@ -111,9 +128,11 @@ class RequestResource extends Resource
                     ->label('Personnel No'),
                 Tables\Columns\TextColumn::make('position.position')
                     ->sortable(),
-                Tables\Columns\TextColumn::make('approver.name')
-                    ->sortable()
-                    ->label('Approver'),
+                Tables\Columns\TextColumn::make('role.role')
+                    ->sortable(),
+                // Tables\Columns\TextColumn::make('approver.name')
+                //     ->sortable()
+                //     ->label('Approver'),
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'warning' => 'pending',

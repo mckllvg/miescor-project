@@ -20,54 +20,15 @@ use Filament\Actions\Action;
 class SAPApproval extends Page
 {
     protected static string $resource = RequestResource::class;
-
     protected static string $view = 'filament.resources.request-resource.pages.sap-approval';
+    protected static ?string $title = 'SAP Approval';
 
     public ?Request $record = null;
     public ?array $data = [];
 
-    // public function mount($record): void
-    // {
-    //     $this->record = Request::with(['user', 'position', 'approver'])->findOrFail($record);
-        
-    //     // Check if request is still pending
-    //     if ($this->record->status !== 'pending') {
-    //         abort(400, 'This request has already been processed.');
-    //     }
-    // }
-
-    public function form(Form $form): Form
+    public function getReferenceNumber(): ?string
     {
-        return $form
-            ->schema([
-                Section::make('Request Details')
-                    ->schema([
-                        TextInput::make('employee_name')
-                            ->label('Employee Name')
-                            ->default($this->record->name)
-                            ->disabled(),
-                        TextInput::make('email')
-                            ->label('Email')
-                            ->default($this->record->email)
-                            ->disabled(),
-                        TextInput::make('personnel_no')
-                            ->label('Personnel Number')
-                            ->default($this->record->personnel_no)
-                            ->disabled(),
-                        TextInput::make('position')
-                            ->label('Position')
-                            ->default($this->record->position->position ?? 'N/A')
-                            ->disabled(),
-                        TextInput::make('costcenter_id')
-                            ->label('Cost Center')
-                            ->default($this->record->costcenter_id ?? 'N/A')
-                            ->disabled(),
-                        TextInput::make('wbs_id')
-                            ->label('WBS')
-                            ->default($this->record->wbs_id ?? 'N/A')
-                            ->disabled(),
-                    ])->columns(2),
-            ]);
+        return $this->record->reference_number ?? null;
     }
 
     public function getHeaderActions(): array
@@ -95,8 +56,10 @@ class SAPApproval extends Page
                             $SAPRecord = Request::findOrFail($this->record->id);
 
                             Mail::to($approverEmail)
-                                ->queue(new SAPRequestor($SAPRecord));
+                                ->queue(new SAPRequestor($SAPRecord, 'approved'));
                         }
+
+                    $this->redirect(route('filament.admin.resources.requests.index'));
                 })
                 ->hidden(fn () => $this->record->status === 'rejected' || $this->record->status === 'approved')
                 ->disabled(fn () => $this->record->status === 'approved'),
@@ -127,13 +90,15 @@ class SAPApproval extends Page
                         ->body('The request has been rejected.')
                         ->send();
 
-                        $approverEmail = $this->record->requestor->email;
+                        $approverEmail = $this->record->user->email;
 
                         if ($approverEmail) {
                             $SAPRecord = Request::findOrFail($this->record->id);
     
-                            Mail::to($approverEmail)->queue(new SAPRequestor($SAPRecord));
+                            Mail::to($approverEmail)->queue(new SAPRequestor($SAPRecord, 'rejected'));
                         }
+
+                    $this->redirect(route('filament.admin.resources.requests.index'));
                 })
                 ->hidden(fn () => $this->record->status === 'approved' || $this->record->status === 'rejected')
                 ->disabled(fn () => $this->record->status === 'rejected'),

@@ -13,6 +13,7 @@ use App\Mail\SAPRequestor;
 class Request extends Model
 {
     protected $fillable = [
+        'reference_number',
         'user_id',
         'name',
         'email',
@@ -31,6 +32,9 @@ class Request extends Model
     protected static function booted()
     {
         static::creating(function ($request) {
+            if (empty($request->reference_number)) {
+                $request->reference_number = 'REF-' . date('Ymd') . '-' . strtoupper(uniqid());
+            }
             // Set default status to pending
             if (empty($request->status)) {
                 $request->status = 'pending';
