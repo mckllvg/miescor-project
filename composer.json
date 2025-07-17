@@ -10,7 +10,9 @@
         "laravel/framework": "^11.0",
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.6",
-        "spatie/laravel-permission": "^6.20"
+        "spatie/laravel-activitylog": "^4.10",
+        "spatie/laravel-permission": "^6.20",
+        "z3d0x/filament-logger": "^0.8.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
