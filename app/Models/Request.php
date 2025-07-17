@@ -33,7 +33,17 @@ class Request extends Model
     {
         static::creating(function ($request) {
             if (empty($request->reference_number)) {
-                $request->reference_number = 'REF-' . date('Ymd') . '-' . strtoupper(uniqid());
+                $year = date('Y');
+                $prefix = 'REF-' . $year . '-';
+                $lastRequest = self::where('reference_number', 'like', $prefix . '%')
+                    ->orderByDesc('id')
+                    ->first();
+                if ($lastRequest && preg_match('/REF-' . $year . '-(\\d+)/', $lastRequest->reference_number, $matches)) {
+                    $nextNumber = (int)$matches[1] + 1;
+                } else {
+                    $nextNumber = 1000;
+                }
+                $request->reference_number = $prefix . $nextNumber;
             }
             // Set default status to pending
             if (empty($request->status)) {
@@ -97,13 +107,19 @@ class Request extends Model
         $this->update([
             'sap_processed_at' => now(),
         ]);
+
+        // Notify Requestor that SAP processing is completed
+        $this->notifyRequestor('completed');
     }
 
 
 
-    private function notifyRequestor($status)
+    public function notifyRequestor($status)
     {
-        Mail::to($this->email)->send(new SAPRequestor($this, $status));
+        $to = $this->user ? $this->user->email : $this->email;
+        if ($to) {
+            Mail::to($to)->send(new SAPRequestor($this, $status));
+        }
     }
 
     private function notifyApprover()
