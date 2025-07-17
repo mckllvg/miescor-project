@@ -32,15 +32,15 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
+            ->brandName('I am Miescor')
+            ->brandLogo(fn() => view('filament.app.logo'))
+            ->brandLogoHeight('3rem')
+            ->databaseNotifications()
+            ->darkModeBrandLogo(fn() => view ('filament.app.logodarkmode'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            // ->resources([
-            //     \App\Filament\Resources\RequestResource::class,
-            //     \App\Filament\Resources\PositionResource::class,
-            //     \App\Filament\Resources\RoleResource::class,
-            //     \App\Filament\Resources\PermissionResource::class,
-            //     \App\Filament\Resources\UserResource::class,
-            //     // Add other resources here if needed
-            // ])
+            ->resources([
+                config('filament-logger.activity_resource')
+            ])
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Pages\Dashboard::class,
