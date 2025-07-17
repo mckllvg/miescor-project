@@ -22,12 +22,15 @@ use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Tables\Actions\ExportAction;
 use Filament\Tables\Actions\ExportBulkAction;
+use App\Filament\Exports\RequestExporter;
 
 class RequestResource extends Resource
 {
     protected static ?string $model = Request::class;
     protected static ?string $navigationIcon = 'heroicon-o-folder-plus';
     protected static ?string $navigationGroup = 'Request Management';
+    protected static ?string $modelLabel = 'SAP Request';
+    protected static ?string $pluralModelLabel = 'SAP Requests';
     
     public static function getNavigationBadge(): ?string
     {
@@ -63,18 +66,19 @@ class RequestResource extends Resource
 
                         Forms\Components\TextInput::make('email')
                             ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('personnel_no')
-                            ->required()
                             ->maxLength(255)
-                            ->label('Personnel Number'),
+                            ->disabled(),
+                        Forms\Components\TextInput::make('personnel_no')
+                            // ->required()
+                            ->maxLength(255)
+                            ->label('Personnel Number')
+                            ->disabled(),
                         Forms\Components\Select::make('position_id')
                             ->options(\App\Models\Position::query()->pluck('position', 'id'))
                             ->searchable()
                             ->required()
                             ->label('Position')
                             ->reactive(),
-                        
                         // Forms\Components\Select::make('role_id')
                         //     ->label('Role')
                         //     ->options(function (Forms\Get $get) {
@@ -97,11 +101,10 @@ class RequestResource extends Resource
                         //     ->label('Reference #')
                         //     ->disabled()
                         //     ->dehydrated(false),
-                        Forms\Components\Select::make('approver_id')
-                            ->options(User::where('role', 'approver')->pluck('name', 'id'))
-                            ->searchable()
-                            ->label('Approver')
-                            ->required(),
+                        Forms\Components\Hidden::make('approver_id')
+                            ->default(function () {
+                                return \App\Models\User::where('role', 'approver')->first()?->id;
+                            }),
                     ]) // <-- Only one closing bracket here for the section
                     ->columns(2),
             ]);
@@ -115,37 +118,46 @@ class RequestResource extends Resource
                 ->label('Reference Number')
                 ->sortable()
                 ->searchable(),
-                Tables\Columns\TextColumn::make('user.name')
-                    ->searchable()
-                    ->sortable()
-                    ->label('Requestor'),
-                Tables\Columns\TextColumn::make('email')
-                    ->searchable()
-                    ->sortable(),
+                // Tables\Columns\TextColumn::make('user.name')
+                //     ->searchable()
+                //     ->sortable()
+                //     ->label('Requestor'),
+                // Tables\Columns\TextColumn::make('email')
+                //     ->searchable()
+                //     ->sortable(),
                 Tables\Columns\TextColumn::make('personnel_no')
                     ->searchable()
                     ->sortable()
                     ->label('Personnel No'),
                 Tables\Columns\TextColumn::make('position.position')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('role.role')
                     ->sortable(),
                 // Tables\Columns\TextColumn::make('approver.name')
                 //     ->sortable()
                 //     ->label('Approver'),
-                Tables\Columns\BadgeColumn::make('status')
-                    ->colors([
-                        'warning' => 'pending',
-                        'success' => 'approved',
-                        'danger' => 'rejected',
-                    ])
+                Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->formatStateUsing(fn ($state, $record) =>
+                        $record->sap_processed_at ? 'Completed' : ucfirst($state)
+                    )
+                    ->color(fn ($state, $record) => $record->sap_processed_at
+                        ? 'info'
+                        : match ($state) {
+                        'pending' => 'warning',
+                         'approved' => 'success',
+                         'rejected' => 'danger',
+                          'completed' => 'info',
+                        }
+                    )
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
+                    ->date()
                     ->sortable()
                     ->label('Requested At'),
                 Tables\Columns\TextColumn::make('approved_at')
-                    ->dateTime()
+                    ->date()
                     ->sortable()
                     ->label('Approved At')
                     ->visible(fn ($record) => $record && $record->status === 'approved'),
@@ -156,13 +168,12 @@ class RequestResource extends Resource
                         'pending' => 'Pending',
                         'approved' => 'Approved',
                         'rejected' => 'Rejected',
+                        'completed' => 'Completed',
                     ]),
-                Tables\Filters\SelectFilter::make('approver_id')
-                    ->relationship('approver', 'name')
-                    ->label('Approver'),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->visible(fn ($record) => $record && $record->status === 'pending'),
                 Action::make('mark_sap_processed')
                     ->label('Mark as SAP Processed')
                     ->icon('heroicon-o-check')
@@ -176,6 +187,7 @@ class RequestResource extends Resource
                             ->success()
                             ->send();
                     }),
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -183,7 +195,7 @@ class RequestResource extends Resource
                 ]),
             ])
             ->headerActions([
-                // Export functionality can be added later
+                ExportAction::make()->exporter(RequestExporter::class),
             ]);
     }
 

@@ -3,16 +3,17 @@
 namespace App\Filament\Resources\RequestResource\Pages;
 
 use Filament\Actions;
+use App\Mail\SAPApproval;
 use Illuminate\Support\Facades\Mail;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use App\Filament\Resources\RequestResource;
-use App\Mail\SAPApproval;
 
 
 class CreateRequest extends CreateRecord
 {
     protected static string $resource = RequestResource::class;
+    protected static bool $canCreateAnother = false;
 
     protected function getRedirectUrl(): string
     {
@@ -23,7 +24,7 @@ class CreateRequest extends CreateRecord
     {
         return Notification::make()
             ->success()
-            ->title('Request has been created')
-            ->body('The request has been created successfully.');
+            ->title(' SAP Request has been created')
+            ->body('The SAP request has been created successfully.');
     }
-    }
+}

@@ -16,6 +16,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SAPRequestor;
 use Filament\Actions\Action;
+use Filament\Resources\Pages\CreateRecord;
+use Filament\Actions\CreateAction;
 
 class SAPApproval extends Page
 {
@@ -44,20 +46,14 @@ class SAPApproval extends Page
                     $this->record->save();
 
                     Notification::make()
-                        ->title('Request Approved!')
+                        ->title(' SAP Request Approved!')
                         ->success()
                         ->body('The request has been approved.')
                         ->send();
 
                     
-                    $approverEmail = $this->record->chrt_head?->approver_email;
-
-                        if ($approverEmail) {
-                            $SAPRecord = Request::findOrFail($this->record->id);
-
-                            Mail::to($approverEmail)
-                                ->queue(new SAPRequestor($SAPRecord, 'approved'));
-                        }
+                    // Notify the requestor about approval
+                    $this->record->notifyRequestor('approved');
 
                     $this->redirect(route('filament.admin.resources.requests.index'));
                 })
@@ -87,16 +83,11 @@ class SAPApproval extends Page
                     Notification::make()
                         ->title('Request Rejected!')
                         ->danger()
-                        ->body('The request has been rejected.')
+                        ->body('The SAP request has been rejected.')
                         ->send();
 
-                        $approverEmail = $this->record->user->email;
-
-                        if ($approverEmail) {
-                            $SAPRecord = Request::findOrFail($this->record->id);
-    
-                            Mail::to($approverEmail)->queue(new SAPRequestor($SAPRecord, 'rejected'));
-                        }
+                    // Notify the requestor about rejection
+                    $this->record->notifyRequestor('rejected');
 
                     $this->redirect(route('filament.admin.resources.requests.index'));
                 })
@@ -104,4 +95,5 @@ class SAPApproval extends Page
                 ->disabled(fn () => $this->record->status === 'rejected'),
         ];
     }
+    
 }

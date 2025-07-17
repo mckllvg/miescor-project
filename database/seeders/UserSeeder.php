@@ -65,7 +65,7 @@ class UserSeeder extends Seeder
         // Create additional users with specific roles for testing
         User::create([
             'name' => 'Admin User',
-            'email' => 'admin@miescor.ph',
+            'email' => 'ictojt@miescor.ph',
             'password' => Hash::make('password'),
             'role' => 'admin',
         ]);

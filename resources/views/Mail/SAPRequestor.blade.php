@@ -1,78 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAP Access Request {{ ucfirst($status) }}</title>
-    <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background: {{ $status === 'approved' ? '#4CAF50' : '#f44336' }}; color: white; padding: 20px; text-align: center; }
-        .content { padding: 20px; background: #f9f9f9; }
-        .footer { padding: 20px; text-align: center; color: #666; font-size: 12px; }
-        .details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid {{ $status === 'approved' ? '#4CAF50' : '#f44336' }}; }
-        .status-badge { display: inline-block; padding: 5px 10px; background: {{ $status === 'approved' ? '#4CAF50' : '#f44336' }}; color: white; border-radius: 3px; font-weight: bold; }
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+        table, td {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        .contact-link {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: {{ $status === 'approved' ? '#28a745' : ($status === 'rejected' ? '#dc3545' : '#17a2b8') }};
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        @media screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            .content-cell {
+                padding: 20px !important;
+            }
+            .body-text {
+                font-size: 12px !important;
+            }
+        }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>SAP Access Request {{ ucfirst($status) }}</h1>
-        </div>
-        
-        <div class="content">
-            <p>Hello {{ $request->user->name ?? 'User' }},</p>
-            
-            @if($status === 'approved')
-                <p>Your access request has been <span class="status-badge">APPROVED</span> and is now being processed by the IT team.</p>
-                
-                <div class="details">
-                    <h3>Request Details:</h3>
-                    <p><strong>Employee:</strong> {{ $request->user->name ?? 'N/A' }}</p>
-                    <p><strong>Email:</strong> {{ $request->email ?? 'N/A' }}</p>
-                    <p><strong>Personnel Number:</strong> {{ $request->personnel_no ?? 'N/A' }}</p>
-                    <p><strong>Position:</strong> {{ $request->position->position ?? 'N/A' }}</p>
-                    <p><strong>Cost Center:</strong> {{ $request->costcenter_id ?? 'N/A' }}</p>
-                    <p><strong>WBS:</strong> {{ $request->wbs_id ?? 'N/A' }}</p>
-                    <p><strong>Reference #:</strong> {{ $request->reference_number }}</p>
-                    <p><strong>Approved By:</strong> {{ $request->approver->name ?? 'N/A' }}</p>
-                    <p><strong>Approved At:</strong> {{ $request->approved_at ? $request->approved_at->format('M d, Y H:i') : 'N/A' }}</p>
-                    @if($request->approval_notes)
-                        <p><strong>Notes:</strong> {{ $request->approval_notes }}</p>
-                    @endif
-                </div>
-                
-                <p>The IT team will process your request and you will receive access once the setup is complete.</p>
-                
-            @else
-                <p>Your access request has been <span class="status-badge">REJECTED</span>.</p>
-                
-                <div class="details">
-                    <h3>Request Details:</h3>
-                    <p><strong>Employee:</strong> {{ $request->user->name ?? 'N/A' }}</p>
-                    <p><strong>Email:</strong> {{ $request->email ?? 'N/A' }}</p>
-                    <p><strong>Personnel Number:</strong> {{ $request->personnel_no ?? 'N/A' }}</p>
-                    <p><strong>Position:</strong> {{ $request->position->position ?? 'N/A' }}</p>
-                    <p><strong>Cost Center:</strong> {{ $request->costcenter_id ?? 'N/A' }}</p>
-                    <p><strong>WBS:</strong> {{ $request->wbs_id ?? 'N/A' }}</p>
-                    <p><strong>Reference #:</strong> {{ $request->reference_number }}</p>
-                    <p><strong>Rejected By:</strong> {{ $request->approver->name ?? 'N/A' }}</p>
-                    <p><strong>Rejected At:</strong> {{ $request->rejected_at ? $request->rejected_at->format('M d, Y H:i') : 'N/A' }}</p>
-                    @if($request->approval_notes)
-                        <p><strong>Reason for Rejection:</strong> {{ $request->approval_notes }}</p>
-                    @endif
-                </div>
-                
-                <p>If you have any questions about this decision, please contact your approver or the IT department.</p>
-            @endif
-            
-            <p>Best regards,<br>
-            MIESCOR Request System</p>
-        </div>
-        
-        <div class="footer">
-            <p>This is an automated message from the MIESCOR Request Management System.</p>
-        </div>
-    </div>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f7f7f7;">
+    <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #f7f7f7;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); text-align: left;">
+                    <tr>
+                        <td class="content-cell" style="padding: 30px; text-align: left;">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="text-align: left; padding-bottom: 10px;">
+                                        <img src="{{ $message->embed(public_path() . '/images/miescor/logo.png') }}" alt="MIESCOR Logo" style="max-height: 60px;">
+                                    </td>
+                                </tr>
+                            </table>
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="padding: 20px 0;">
+                                        <div style="border-top: 1px solid #e0e0e0; height: 1px; line-height: 1px; font-size: 1px;">&nbsp;</div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="text-align: left;">
+                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                            Hello {{ $request->user->name ?? 'User' }},
+                                        </p>
+                                        
+                                        @if($status === 'approved')
+                                            <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                Your SAP request has been APPROVED.
+                                            </p>
+                                        @elseif($status === 'rejected')
+                                            <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                Your SAP request has been REJECTED.
+                                            </p>
+                                            @if($request->approval_notes)
+                                                <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                    <strong>Reason for Rejection:</strong><br>
+                                                    {{ $request->approval_notes }}
+                                                </p>
+                                            @endif
+                                            <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                If you have any questions about this decision, please contact your approver or the IT department.
+                                            </p>
+                                        @elseif($status === 'completed')
+                                            <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                Your SAP request has been COMPLETED.
+                                            </p>
+                                        @endif
+                                        
+                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                            Best regards,<br>
+                                            MIESCOR Request System
+                                        </p>
+                                        
+                                        <p class="body-text" style="font-size: 14px; color: #666666; margin: 25px 0 0 0; padding: 0; font-family: Arial, sans-serif; line-height: 1.5;">
+                                            If you encounter any technical issues with this notification or the employee portal, please contact our
+                                            <a href="mailto:ict.servicedesk@miescor.ph" class="contact-link">ICT Service Desk</a>.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
