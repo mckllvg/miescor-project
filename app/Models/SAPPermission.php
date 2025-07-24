@@ -9,6 +9,5 @@ class SAPPermission extends Model
     protected $fillable = [
         'role_id',
         'name',
-        'sap_roles',
     ];
 }

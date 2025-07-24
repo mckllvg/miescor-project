@@ -16,4 +16,11 @@ class EditCostCenter extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    protected function afterSave(): void
+    {
+        $this->record->update([
+            'updated_by' => auth()->id(),
+        ]);
+    }
 }

@@ -29,7 +29,13 @@ class SAPRolesResource extends Resource
     {
         return $form
             ->schema([
-                //
+                Forms\Components\Section::make('SAP Role Details')
+                ->schema([
+                    Forms\Components\TextInput::make('name')
+                    ->required()
+                    ->maxLength(255)
+                    ->label('Name'),
+                ])
             ]);
     }
 

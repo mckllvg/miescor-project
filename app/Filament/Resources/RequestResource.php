@@ -124,7 +124,7 @@ class RequestResource extends Resource
                 // Tables\Columns\TextColumn::make('email')
                 //     ->searchable()
                 //     ->sortable(),
-                Tables\Columns\TextColumn::make('personnel_no')
+                Tables\Columns\TextColumn::make('user.personnel_no')
                     ->searchable()
                     ->sortable()
                     ->label('Personnel No'),

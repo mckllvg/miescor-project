@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('project_desc');
             $table->string('wbs');
             $table->string('created_by');
-            $table->string('updated_by');
+            $table->string('updated_by')->nullable();
             $table->timestamps();
         });
     }

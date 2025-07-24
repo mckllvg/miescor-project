@@ -114,11 +114,6 @@
                                             </p>
                                         @endif
                                         
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            Best regards,<br>
-                                            MIESCOR Request System
-                                        </p>
-                                        
                                         <p class="body-text" style="font-size: 14px; color: #666666; margin: 25px 0 0 0; padding: 0; font-family: Arial, sans-serif; line-height: 1.5;">
                                             If you encounter any technical issues with this notification or the employee portal, please contact our
                                             <a href="mailto:ict.servicedesk@miescor.ph" class="contact-link">ICT Service Desk</a>.

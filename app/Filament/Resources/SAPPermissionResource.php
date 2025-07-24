@@ -2,16 +2,17 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\SAPPermissionResource\Pages;
-use App\Filament\Resources\SAPPermissionResource\RelationManagers;
-use App\Models\SAPPermission;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
+use App\Models\SAPRoles;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
+use App\Models\SAPPermission;
+use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\SAPPermissionResource\Pages;
+use App\Filament\Resources\SAPPermissionResource\RelationManagers;
 
 class SAPPermissionResource extends Resource
 {
@@ -29,8 +30,17 @@ class SAPPermissionResource extends Resource
     {
         return $form
             ->schema([
-                //
-            ]);
+            Forms\Components\Section::make('SAP Permission Details')
+                ->schema([
+                Forms\Components\Select::make('role_id')
+                ->options(SAPRoles::all()->pluck('name', 'id'))
+                ->required()
+                ->label('Role'),
+                Forms\Components\TextInput::make('sap_roles')
+                ->required()
+                ->label('SAP Roles'),
+            ])
+                ]);
     }
 
     public static function table(Table $table): Table

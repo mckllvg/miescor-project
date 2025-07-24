@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('role_id')->constrained('s_a_p_roles');
             $table->string('name');
-            $table->string('sap_roles');
             $table->timestamps();
         });
     }
