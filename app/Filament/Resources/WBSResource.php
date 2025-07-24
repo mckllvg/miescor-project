@@ -16,22 +16,30 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class WBSResource extends Resource
 {
     protected static ?string $model = WBS::class;
-
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $pluralModelLabel = 'WBS';
 
-    public static function form(Form $form): Form
+    public static function getNavigationLabel(): string
     {
-        return $form
-            ->schema([
-                //
-            ]);
+        return 'WBS';
     }
 
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('project_name')
+                ->label('Project Name')
+                ->sortable()
+                ->searchable(),
+                Tables\Columns\TextColumn::make('project_desc')
+                ->label('Project Description')
+                ->sortable()
+                ->searchable(), 
+                Tables\Columns\TextColumn::make('wbs')
+                ->label('WBS')
+                ->sortable()
+                ->searchable(),
             ])
             ->filters([
                 //
@@ -43,7 +51,30 @@ class WBSResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->emptyStateHeading('No WBS');
+    }
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Section::make('WBS Details')
+                ->schema([
+                    Forms\Components\TextInput::make('project_name')
+                                ->required()
+                                ->maxLength(255)
+                                ->label('Project Name'),
+                    Forms\Components\TextInput::make('project_desc')
+                                ->required()
+                                ->maxLength(255)
+                                ->label('Project Description'),
+                    Forms\Components\TextInput::make('wbs')
+                                ->required()
+                                ->maxLength(255)
+                                ->label('WBS'),
+            ])
+                ]);
     }
 
     public static function getRelations(): array

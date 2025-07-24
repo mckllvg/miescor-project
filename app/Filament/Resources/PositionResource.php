@@ -18,16 +18,20 @@ class PositionResource extends Resource
     protected static ?string $model = Position::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
     protected static ?string $navigationGroup = 'Request Management';
+    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
+            Forms\Components\Section::make('Job Position Details')
+                ->schema([
                 Forms\Components\TextInput::make('positions')
                     ->required()
                     ->maxLength(255)
                     ->label('Job Position'),
-            ]);
+            ])
+                ]);
     }
 
     public static function table(Table $table): Table
@@ -49,7 +53,7 @@ class PositionResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ]) ->emptyStateHeading('No positions');;
     }
 
     public static function getRelations(): array

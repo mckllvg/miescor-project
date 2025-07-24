@@ -18,6 +18,7 @@ class SAPPermissionResource extends Resource
     protected static ?string $model = SAPPermission::class;
     protected static ?string $navigationIcon = 'heroicon-o-lock-closed';
     protected static ?string $navigationGroup = 'SAP';
+    protected static ?string $pluralModelLabel = 'SAP Permissions';
     
     public static function getNavigationLabel(): string
     {
@@ -48,7 +49,7 @@ class SAPPermissionResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ]) ->emptyStateHeading('No SAP permissions yet');;
     }
 
     public static function getRelations(): array

@@ -54,6 +54,8 @@ class Request extends Model
         static::created(function ($request) {
             // Send email notification to approver when request is created
             $request->notifyApprover();
+            // Send email notification to requestor that their request was created
+            $request->notifyRequestor('created');
         });
     }
 

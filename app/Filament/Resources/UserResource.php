@@ -173,7 +173,8 @@ class UserResource extends Resource
             //     ]),
             // ])
             ->defaultPaginationPageOption(25)
-            ->deferLoading();
+            ->deferLoading()
+            ->emptyStateHeading('No users yet');;
     }
     public static function getRelations(): array
     {

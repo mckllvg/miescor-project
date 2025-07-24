@@ -102,9 +102,15 @@
                                             <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
                                                 If you have any questions about this decision, please contact your approver or the IT department.
                                             </p>
+                                        @elseif($status === 'created')
+                                            <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
+                                                Your SAP access request has been <strong>submitted successfully</strong>.<br>
+                                                You will receive further updates once your request is reviewed by the approver.
+                                            </p>
                                         @elseif($status === 'completed')
                                             <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                                Your SAP request has been COMPLETED.
+                                                Your SAP access request has been <strong>COMPLETED</strong>.<br>
+                                                If you have any issues accessing SAP, please contact the ICT Service Desk.
                                             </p>
                                         @endif
                                         

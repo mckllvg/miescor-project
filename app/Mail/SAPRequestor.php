@@ -31,10 +31,12 @@ class SAPRequestor extends Mailable
      */
     public function envelope(): Envelope
     {
-        $subject = $this->status === 'approved' 
-            ? 'SAP Access Request Approved' 
-            : 'SAP Access Request Rejected';
-            
+        $subject = match ($this->status) {
+            'approved' => 'SAP Access Request Approved',
+            'rejected' => 'SAP Access Request Rejected',
+            'created' => 'SAP Access Request Submitted',
+            default => 'SAP Access Request Update',
+        };
         return new Envelope(
             subject: $subject,
         );

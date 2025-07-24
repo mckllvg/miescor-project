@@ -29,7 +29,6 @@ class RequestResource extends Resource
     protected static ?string $model = Request::class;
     protected static ?string $navigationIcon = 'heroicon-o-folder-plus';
     protected static ?string $navigationGroup = 'Request Management';
-    protected static ?string $modelLabel = 'SAP Request';
     protected static ?string $pluralModelLabel = 'SAP Requests';
     
     public static function getNavigationBadge(): ?string
@@ -103,7 +102,7 @@ class RequestResource extends Resource
                         //     ->dehydrated(false),
                         Forms\Components\Hidden::make('approver_id')
                             ->default(function () {
-                                return \App\Models\User::where('role', 'approver')->first()?->id;
+                                return \App\Models\User::where('email', 'jclllobrera@miescor.ph')->first()?->id;
                             }),
                     ]) // <-- Only one closing bracket here for the section
                     ->columns(2),
@@ -115,7 +114,7 @@ class RequestResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('reference_number')
-                ->label('Reference Number')
+                ->label('Reference No.')
                 ->sortable()
                 ->searchable(),
                 // Tables\Columns\TextColumn::make('user.name')
@@ -174,6 +173,13 @@ class RequestResource extends Resource
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->visible(fn ($record) => $record && $record->status === 'pending'),
+                Action::make('approve')
+                    ->label('Approve')
+                    ->icon('heroicon-o-check-circle')
+                    ->color('info')
+                    ->visible(fn ($record) => $record && $record->status === 'pending')
+                    ->url(fn ($record) => static::getUrl('sap-approval', ['record' => $record]))
+                    ->openUrlInNewTab(false),
                 Action::make('mark_sap_processed')
                     ->label('Mark as SAP Processed')
                     ->icon('heroicon-o-check')
@@ -196,7 +202,7 @@ class RequestResource extends Resource
             ])
             ->headerActions([
                 ExportAction::make()->exporter(RequestExporter::class),
-            ]);
+            ]) ->emptyStateHeading('No requests yet');;
     }
 
     public static function getRelations(): array

@@ -18,6 +18,7 @@ class SAPRolesResource extends Resource
     protected static ?string $model = SAPRoles::class;
     protected static ?string $navigationIcon = 'heroicon-o-user';
     protected static ?string $navigationGroup = 'SAP';
+    protected static ?string $pluralModelLabel = 'SAP Roles';
 
     public static function getNavigationLabel(): string
     {
@@ -48,7 +49,7 @@ class SAPRolesResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ]) ->emptyStateHeading('No SAP roles yet');;
     }
 
     public static function getRelations(): array

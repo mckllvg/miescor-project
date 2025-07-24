@@ -10,3 +10,4 @@ class CreateWBS extends CreateRecord
 {
     protected static string $resource = WBSResource::class;
 }
+

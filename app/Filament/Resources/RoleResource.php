@@ -64,7 +64,7 @@ class RoleResource extends Resource
             //         Tables\Actions\DeleteBulkAction::make(),
             //     ]),
             // ])
-            ;
+            ->emptyStateHeading('No roles yet');;
     }
 
     public static function getRelations(): array
