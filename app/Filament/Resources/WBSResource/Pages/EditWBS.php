@@ -5,6 +5,7 @@ namespace App\Filament\Resources\WBSResource\Pages;
 use App\Filament\Resources\WBSResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Notifications\Notification;
 
 class EditWBS extends EditRecord
 {
@@ -22,5 +23,18 @@ class EditWBS extends EditRecord
         $this->record->update([
             'updated_by' => auth()->id(),
         ]);
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('WBS Updated')
+            ->body('The WBS has been updated successfully.');
     }
 }

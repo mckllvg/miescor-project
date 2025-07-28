@@ -17,8 +17,10 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
             $this->call([
-                // UserSeeder::class,
+                UserSeeder::class,
                 PositionsSeeder::class,
+                SAPRolesSeeder::class,
+                SAPPermissionSeeder::class,
             ]);
     }
 }

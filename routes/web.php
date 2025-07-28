@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RequestApprovalController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/admin');
 });
+
+
 

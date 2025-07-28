@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('s_a_p_permissions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('role_id')->constrained('s_a_p_roles');
-            $table->string('name');
+            $table->string('name')->nullable();
+            $table->string('company')->nullable();
             $table->timestamps();
         });
     }

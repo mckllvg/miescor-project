@@ -78,17 +78,21 @@ class RequestResource extends Resource
                             ->required()
                             ->label('Position')
                             ->reactive(),
-                        // Forms\Components\Select::make('role_id')
-                        //     ->label('Role')
-                        //     ->options(function (Forms\Get $get) {
-                        //         $positionId = $get('position_id');
-                        //         if (!$positionId) {
-                        //             return [];
-                        //         }
-                        //         return \App\Models\Role::where('position_id', $positionId)->pluck('name', 'id');
-                        //     })
-                        //     ->required()
-                        //     ->searchable(),
+                        Forms\Components\Select::make('sap_role_id')
+                            ->label('SAP Role')
+                            ->options(function (Forms\Get $get) {
+                                $position = $get('position');
+                                if (!$position) {
+                                    return [];
+                                }
+                                return \App\Models\SAPPermission::where('name', $position)
+                                    ->with('role')
+                                    ->get()
+                                    ->pluck('role.name', 'role.id');
+                            })
+                            ->required()
+                            ->searchable()
+                            ->reactive(),
                         Forms\Components\TextInput::make('costcenter_id')
                             ->maxLength(255)
                             ->label('Cost Center'),
@@ -104,7 +108,7 @@ class RequestResource extends Resource
                             ->default(function () {
                                 return \App\Models\User::where('email', 'jclllobrera@miescor.ph')->first()?->id;
                             }),
-                    ]) // <-- Only one closing bracket here for the section
+                    ])
                     ->columns(2),
             ]);
     }
@@ -117,13 +121,6 @@ class RequestResource extends Resource
                 ->label('Reference No.')
                 ->sortable()
                 ->searchable(),
-                // Tables\Columns\TextColumn::make('user.name')
-                //     ->searchable()
-                //     ->sortable()
-                //     ->label('Requestor'),
-                // Tables\Columns\TextColumn::make('email')
-                //     ->searchable()
-                //     ->sortable(),
                 Tables\Columns\TextColumn::make('user.personnel_no')
                     ->searchable()
                     ->sortable()
@@ -193,7 +190,6 @@ class RequestResource extends Resource
                             ->success()
                             ->send();
                     }),
-
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -202,7 +198,8 @@ class RequestResource extends Resource
             ])
             ->headerActions([
                 ExportAction::make()->exporter(RequestExporter::class),
-            ]) ->emptyStateHeading('No requests yet');;
+            ])
+            ->emptyStateHeading('No requests yet');
     }
 
     public static function getRelations(): array

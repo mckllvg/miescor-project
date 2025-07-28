@@ -19,6 +19,7 @@ class Request extends Model
         'email',
         'personnel_no',
         'position_id',
+        'sap_role_id',
         'wbs_id',
         'costcenter_id',
         'approver_id',
@@ -78,6 +79,16 @@ class Request extends Model
     public function approver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approver_id');
+    }
+
+    public function sapRole(): BelongsTo
+    {
+        return $this->belongsTo(SAPRoles::class, 'sap_role_id');
+    }
+
+    public function sapPermission(): BelongsTo
+    {
+        return $this->belongsTo(SAPPermission::class);
     }
 
     public function approve($notes = null)

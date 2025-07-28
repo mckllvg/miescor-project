@@ -5,6 +5,7 @@ namespace App\Filament\Resources\CostCenterResource\Pages;
 use App\Filament\Resources\CostCenterResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Notifications\Notification;
 
 class EditCostCenter extends EditRecord
 {
@@ -22,5 +23,18 @@ class EditCostCenter extends EditRecord
         $this->record->update([
             'updated_by' => auth()->id(),
         ]);
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('Cost Center Updated')
+            ->body('The cost center has been updated successfully.');
     }
 }

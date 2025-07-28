@@ -5,6 +5,7 @@ namespace App\Filament\Resources\WBSResource\Pages;
 use App\Filament\Resources\WBSResource;
 use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Filament\Notifications\Notification;
 
 class CreateWBS extends CreateRecord
 {
@@ -15,6 +16,19 @@ class CreateWBS extends CreateRecord
         $data['created_by'] = auth()->id();
 
         return $data;
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->success()
+            ->title('WBS Added')
+            ->body('The WBS has been added successfully.');
     }
 }
 

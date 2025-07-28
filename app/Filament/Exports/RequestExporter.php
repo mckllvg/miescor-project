@@ -16,11 +16,11 @@ class RequestExporter extends Exporter
     {
         return [
             ExportColumn::make('reference_number')->label('Reference Number'),
-            // ExportColumn::make('user_id')->label('Employee Name'),
+            ExportColumn::make('user.id')->label('Employee ID'),
+            ExportColumn::make('user.name')->label('Employee Name'),
             ExportColumn::make('email')->label('Email'),
             ExportColumn::make('personnel_no')->label('Personnel Number'),
             ExportColumn::make('position.position')->label('Position'),
-            ExportColumn::make('role.role')->label('Role'),
             ExportColumn::make('costcenter_id')->label('Cost Center'),
             ExportColumn::make('wbs_id')->label('WBS'),
             ExportColumn::make('status')->label('Status'),

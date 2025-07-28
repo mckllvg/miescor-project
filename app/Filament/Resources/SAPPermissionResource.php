@@ -4,6 +4,9 @@ namespace App\Filament\Resources;
 
 use Filament\Forms;
 use Filament\Tables;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
+use App\Models\Position;
 use App\Models\SAPRoles;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
@@ -32,13 +35,20 @@ class SAPPermissionResource extends Resource
             ->schema([
             Forms\Components\Section::make('SAP Permission Details')
                 ->schema([
+                Forms\Components\Select::make('name')
+                    ->options(Position::all()->pluck('position', 'id'))
+                    ->required()
+                    ->label('Job Position')
+                    ->searchable(),
                 Forms\Components\Select::make('role_id')
-                ->options(SAPRoles::all()->pluck('name', 'id'))
-                ->required()
-                ->label('Role'),
-                Forms\Components\TextInput::make('sap_roles')
-                ->required()
-                ->label('SAP Roles'),
+                    ->options(SAPRoles::all()->pluck('name', 'id'))
+                    ->required()
+                    ->label('SAP Role')
+                    ->searchable(),
+                Forms\Components\TextInput::make('company')
+                    ->required()
+                    ->maxLength(255)
+                    ->label('Company'),
             ])
                 ]);
     }
@@ -47,19 +57,32 @@ class SAPPermissionResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('name')
+                    ->label('Job Position')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('role.name')
+                    ->label('SAP Role')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('company')
+                    ->label('Company')
+                    ->searchable()
+                    ->sortable(),
             ])
             ->filters([
                 //
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]) ->emptyStateHeading('No SAP permissions yet');;
+            ])
+            ->emptyStateHeading('No SAP permissions yet');
     }
 
     public static function getRelations(): array

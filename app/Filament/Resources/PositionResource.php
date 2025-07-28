@@ -17,8 +17,9 @@ class PositionResource extends Resource
 {
     protected static ?string $model = Position::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationGroup = 'Request Management';
+    protected static ?string $navigationGroup = 'SAP';
     protected static ?int $navigationSort = 2;
+    protected static ?string $pluralModelLabel = 'SAP Positions';
 
     public static function form(Form $form): Form
     {
@@ -26,7 +27,7 @@ class PositionResource extends Resource
             ->schema([
             Forms\Components\Section::make('Job Position Details')
                 ->schema([
-                Forms\Components\TextInput::make('positions')
+                Forms\Components\TextInput::make('position')
                     ->required()
                     ->maxLength(255)
                     ->label('Job Position'),
