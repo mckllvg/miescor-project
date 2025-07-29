@@ -75,6 +75,21 @@ class WBSResource extends Resource
                                 ->maxLength(255)
                                 ->label('WBS'),
             ])
+            ->columnspan([
+                'default' => 1,
+                'sm' => 2,
+                'md' => 2,
+                'lg' => 2,
+                'xl' => 2,
+                '2xl' => 2,
+            ])->columns([
+                'default' => 1,
+                'sm' => 2,
+                'md' => 2,
+                'lg' => 2,
+                'xl' => 2,
+                '2xl' => 2,
+            ]),
                 ]);
     }
 

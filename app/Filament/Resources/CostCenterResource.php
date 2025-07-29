@@ -39,13 +39,9 @@ class CostCenterResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('costcenter_desc')
-                ->label('Reference Number')
+                ->label('Cost Center')
                 ->sortable()
                 ->searchable(),
-                Tables\Columns\TextColumn::make('creator.name')
-                    ->label('Created By')
-                    ->sortable()
-                    ->searchable(),
             ])
             ->filters([
                 //
