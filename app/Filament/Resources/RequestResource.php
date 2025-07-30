@@ -23,6 +23,7 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Actions\ExportAction;
 use Filament\Tables\Actions\ExportBulkAction;
 use App\Filament\Exports\RequestExporter;
+use Illuminate\Support\Facades\Auth;
 
 class RequestResource extends Resource
 {
@@ -77,22 +78,26 @@ class RequestResource extends Resource
                             ->searchable()
                             ->required()
                             ->label('Position')
-                            ->reactive(),
+                            ->live()
+                            ->afterStateUpdated(function (Forms\Set $set) {
+                                $set('sap_role_id', null);
+                            }),
                         Forms\Components\Select::make('sap_role_id')
                             ->label('SAP Role')
                             ->options(function (Forms\Get $get) {
-                                $position = $get('position');
-                                if (!$position) {
+                                $positionId = $get('position_id');
+                                if (!$positionId) {
                                     return [];
                                 }
-                                return \App\Models\SAPPermission::where('name', $position)
-                                    ->with('role')
-                                    ->get()
-                                    ->pluck('role.name', 'role.id');
+                                
+                                // Get SAP permissions for the selected position
+                                return \App\Models\SAPPermission::where('role_id', $positionId)
+                                    ->pluck('name', 'id')
+                                    ->toArray();
                             })
                             ->required()
                             ->searchable()
-                            ->reactive(),
+                            ->disabled(fn (Forms\Get $get) => !$get('position_id')),
                         Forms\Components\TextInput::make('costcenter_id')
                             ->maxLength(255)
                             ->label('Cost Center'),
@@ -128,8 +133,15 @@ class RequestResource extends Resource
                 Tables\Columns\TextColumn::make('position.position')
                     ->sortable()
                     ->toggleable(),
-                Tables\Columns\TextColumn::make('role.role')
-                    ->sortable(),
+                Tables\Columns\TextColumn::make('sap_role_id')
+                    ->label('SAP Role')
+                    ->formatStateUsing(function ($state) {
+                        if (!$state) return 'N/A';
+                        $sapPermission = \App\Models\SAPPermission::find($state);
+                        return $sapPermission ? $sapPermission->name : 'N/A';
+                    })
+                    ->sortable()
+                    ->searchable(),
                 // Tables\Columns\TextColumn::make('approver.name')
                 //     ->sortable()
                 //     ->label('Approver'),
@@ -174,7 +186,11 @@ class RequestResource extends Resource
                     ->label('Approve')
                     ->icon('heroicon-o-check-circle')
                     ->color('info')
-                    ->visible(fn ($record) => $record && $record->status === 'pending')
+                    ->visible(fn ($record) => 
+                        $record && 
+                        $record->status === 'pending' && 
+                        (Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                    )
                     ->url(fn ($record) => static::getUrl('sap-approval', ['record' => $record]))
                     ->openUrlInNewTab(false),
                 Action::make('mark_sap_processed')

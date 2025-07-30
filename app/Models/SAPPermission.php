@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 class SAPPermission extends Model
 {
     protected $fillable = [
-        'role_id',
+        'role_id', // This stores position_id
         'name',
         'company',
     ];
@@ -26,9 +26,9 @@ class SAPPermission extends Model
         return $this->hasMany(Request::class);
     }
 
-    public function position()
+    public function position(): BelongsTo
     {
-        return $this->belongsTo(Position::class);
+        return $this->belongsTo(Position::class, 'role_id'); // Use role_id as position_id
     }
 
     public static function getEloquentQuery(): Builder

@@ -33,7 +33,8 @@ class PositionsSeeder extends Seeder
                 ->each(function ($lines) {
                     DB::table('positions')->insert($lines->map(function ($line) {
                         return [
-                            'position' => trim($line[0]),
+                            'id' => (int)trim($line[1]), // Position_ID
+                            'position' => trim($line[0]), // Positions
                             'created_at' => now(),
                             'updated_at' => now(),
                         ];

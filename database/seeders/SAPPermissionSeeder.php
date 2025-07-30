@@ -14,7 +14,7 @@ class SAPPermissionSeeder extends Seeder
     public function run(): void
     {
         // Check if the CSV file exists
-        $csvPath = database_path('seeders\Data\permissions.csv');
+        $csvPath = database_path('seeders\Data\saproles.csv');
         
         if (file_exists($csvPath)) {
             // Read from CSV file using LazyCollection
@@ -31,18 +31,22 @@ class SAPPermissionSeeder extends Seeder
                 ->chunk(1000)
                 ->each(function ($lines) {
                     DB::table('s_a_p_permissions')->insert($lines->map(function ($line) {
-                        // Use the second column (SAP role name) to find the role
-                        $sapRoleName = trim($line[1]);
-                        $permissionName = trim($line[0]); // This is actually the position name
-                        $company = trim($line[2]);
+                        // Skip header row
+                        if (trim($line[0]) === 'Role') {
+                            return null;
+                        }
                         
-                        // Find the role by SAP role name (second column)
-                        $role = SAPRoles::where('name', $sapRoleName)->first();
+                        $roleId = (int)trim($line[0]); // Role column (position ID)
+                        $permissionName = trim($line[1]); // Permissions column
+                        $company = trim($line[2]); // Company column
                         
-                        if ($role) {
+                        // Find the position by ID to get the position name
+                        $position = \App\Models\Position::find($roleId);
+                        
+                        if ($position) {
                             return [
-                                'role_id' => $role->id,
-                                'name' => $permissionName, // This is the position name
+                                'role_id' => $roleId, // This will be the position ID
+                                'name' => $permissionName, // This is the permission name
                                 'company' => $company,
                                 'created_at' => now(),
                                 'updated_at' => now(),

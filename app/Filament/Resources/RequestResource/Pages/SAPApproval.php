@@ -2,22 +2,23 @@
 
 namespace App\Filament\Resources\RequestResource\Pages;
 
-use App\Filament\Resources\RequestResource;
-use Filament\Actions;
-use Filament\Resources\Pages\Page;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
-use Filament\Notifications\Notification;
-use App\Models\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Mail;
+use Filament\Actions;
+use App\Models\Request;
+use Filament\Forms\Form;
 use App\Mail\SAPRequestor;
 use Filament\Actions\Action;
-use Filament\Resources\Pages\CreateRecord;
 use Filament\Actions\CreateAction;
+use Filament\Resources\Pages\Page;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
+use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Resources\RequestResource;
 
 class SAPApproval extends Page
 {
@@ -36,64 +37,80 @@ class SAPApproval extends Page
     public function getHeaderActions(): array
     {
         return [
-            Action::make('SAP Approve')
-                ->label('Approve')
-                ->icon('heroicon-o-check')
-                ->color('success')
-                ->action(function () {
-                    $this->record->status = 'approved';
-                    $this->record->approved_at = now();
-                    $this->record->save();
-
-                    Notification::make()
-                        ->title(' SAP Request Approved!')
-                        ->success()
-                        ->body('The request has been approved.')
-                        ->send();
-
-                    
-                    // Notify the requestor about approval
-                    $this->record->notifyRequestor('approved');
-
-                    $this->redirect(route('filament.admin.resources.requests.index'));
-                })
-                ->hidden(fn () => $this->record->status === 'rejected' || $this->record->status === 'approved')
-                ->disabled(fn () => $this->record->status === 'approved'),
-
-            Action::make('SAP Reject')
-                ->label('Reject')
-                ->icon('heroicon-o-x-mark')
-                ->color('danger')
-                ->requiresConfirmation()
-                ->modalHeading('Reject Request')
-                ->modalDescription('Are you sure you want to reject this request?')
-                ->modalSubmitActionLabel('Yes, reject it')
-                ->modalCancelActionLabel('Cancel')
-                ->form([
-                    Textarea::make('approval_notes')
-                        ->label('Rejection Reason')
-                        ->required(),
-                ])
-                ->action(function (array $data) {
-                    $this->record->status = 'rejected';
-                    $this->record->approval_notes = $data['approval_notes'];
-                    $this->record->rejected_at = now();
-                    $this->record->save();
-
-                    Notification::make()
-                        ->title('Request Rejected!')
-                        ->danger()
-                        ->body('The SAP request has been rejected.')
-                        ->send();
-
-                    // Notify the requestor about rejection
-                    $this->record->notifyRequestor('rejected');
-
-                    $this->redirect(route('filament.admin.resources.requests.index'));
-                })
-                ->hidden(fn () => $this->record->status === 'approved' || $this->record->status === 'rejected')
-                ->disabled(fn () => $this->record->status === 'rejected'),
-        ];
+                Action::make('SAP Approve')
+                    ->label('Approve')
+                    ->icon('heroicon-o-check')
+                    ->color('success')
+                    ->action(function () {
+                        // ✅ Role check inside the action
+                        abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
+            
+                        $this->record->status = 'approved';
+                        $this->record->approved_at = now();
+                        $this->record->save();
+            
+                        Notification::make()
+                            ->title('SAP Request Approved!')
+                            ->success()
+                            ->body('The request has been approved.')
+                            ->send();
+            
+                        $this->record->notifyRequestor('approved');
+            
+                        $this->redirect(route('filament.admin.resources.requests.index'));
+                    })
+                    ->hidden(fn () =>
+                        $this->record->status === 'rejected' ||
+                        $this->record->status === 'approved' ||
+                        !(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                    )
+                    ->disabled(fn () =>
+                        $this->record->status === 'approved' ||
+                        !(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                    ),
+            
+                Action::make('SAP Reject')
+                    ->label('Reject')
+                    ->icon('heroicon-o-x-mark')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalHeading('Reject Request')
+                    ->modalDescription('Are you sure you want to reject this request?')
+                    ->modalSubmitActionLabel('Yes, reject it')
+                    ->modalCancelActionLabel('Cancel')
+                    ->form([
+                        Textarea::make('approval_notes')
+                            ->label('Rejection Reason')
+                            ->required(),
+                    ])
+                    ->action(function (array $data) {
+                        abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
+            
+                        $this->record->status = 'rejected';
+                        $this->record->approval_notes = $data['approval_notes'];
+                        $this->record->rejected_at = now();
+                        $this->record->save();
+            
+                        Notification::make()
+                            ->title('Request Rejected!')
+                            ->danger()
+                            ->body('The SAP request has been rejected.')
+                            ->send();
+            
+                        $this->record->notifyRequestor('rejected');
+            
+                        $this->redirect(route('filament.admin.resources.requests.index'));
+                    })
+                    ->hidden(fn () =>
+                        $this->record->status === 'approved' ||
+                        $this->record->status === 'rejected' ||
+                        !(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                    )
+                    ->disabled(fn () =>
+                        $this->record->status === 'rejected' ||
+                        !(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                    ),
+            ];
     }
     
 }

@@ -35,16 +35,15 @@ class SAPPermissionResource extends Resource
             ->schema([
             Forms\Components\Section::make('SAP Permission Details')
                 ->schema([
-                Forms\Components\Select::make('name')
+                Forms\Components\Select::make('role_id')
                     ->options(Position::all()->pluck('position', 'id'))
                     ->required()
-                    ->label('Job Position')
+                    ->label('Position')
                     ->searchable(),
-                Forms\Components\Select::make('role_id')
-                    ->options(SAPRoles::all()->pluck('name', 'id'))
+                Forms\Components\TextInput::make('name')
                     ->required()
-                    ->label('SAP Role')
-                    ->searchable(),
+                    ->maxLength(255)
+                    ->label('Permission Name'),
                 Forms\Components\TextInput::make('company')
                     ->required()
                     ->maxLength(255)

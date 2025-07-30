@@ -13,7 +13,7 @@ class SAPPermissionPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->hasPermissionTo('view-request');
+        return $user->hasPermissionTo('view-sap-permission');
     }
 
     /**

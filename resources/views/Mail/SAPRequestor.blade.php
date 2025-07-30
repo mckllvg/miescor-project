@@ -87,11 +87,11 @@
                                         
                                         @if($status === 'approved')
                                             <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                                Your SAP request has been APPROVED.
+                                                Your SAP request has been <strong>APPROVED</strong>.
                                             </p>
                                         @elseif($status === 'rejected')
                                             <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                                Your SAP request has been REJECTED.
+                                                Your SAP request has been <strong>REJECTED</strong>.
                                             </p>
                                             @if($request->approval_notes)
                                                 <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
@@ -104,7 +104,7 @@
                                             </p>
                                         @elseif($status === 'created')
                                             <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                                Your SAP access request has been <strong>submitted successfully</strong>.<br>
+                                                Your SAP access request has been <strong>SUBMITTED SUCCESSFULLY</strong>.<br>
                                                 You will receive further updates once your request is reviewed by the approver.
                                             </p>
                                         @elseif($status === 'completed')
