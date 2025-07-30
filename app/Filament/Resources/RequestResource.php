@@ -218,10 +218,4 @@ class RequestResource extends Resource
             'sap-approval' => Pages\SAPApproval::route('/{record}/approve'),
         ];
     }
-
-    public static function getEloquentQuery(): Builder
-    {
-        return parent::getEloquentQuery()
-            ->with(['user', 'position', 'approver']);
-    }
 }

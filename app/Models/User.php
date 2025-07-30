@@ -6,10 +6,12 @@ namespace App\Models;
 use Spatie\Permission\Traits\HasRoles;
 use Filament\Notifications\Notification;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Builder;
 use Spatie\Permission\Traits\HasPermissions;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable
 {
@@ -71,5 +73,15 @@ class User extends Authenticatable
     public function requests(): HasMany
     {
         return $this->hasMany(Request::class);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Auth::user()?->hasRole('superadmin') ?? false;
     }
 }

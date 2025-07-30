@@ -14,6 +14,11 @@ class LatestRequestsWidget extends BaseWidget
     protected static ?int $sort = 2;
     protected int|string|array $columnSpan = 'full';
 
+    public static function canView(): bool
+    {
+        return \Illuminate\Support\Facades\Auth::user()?->hasPermissionTo('view-request') ?? false;
+    }
+
     public function table(Table $table): Table
     {
         return $table

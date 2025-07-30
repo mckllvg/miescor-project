@@ -78,4 +78,5 @@ class SAPRolesResource extends Resource
             'edit' => Pages\EditSAPRoles::route('/{record}/edit'),
         ];
     }
+
 }

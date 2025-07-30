@@ -71,4 +71,5 @@ class CostCenterResource extends Resource
             'edit' => Pages\EditCostCenter::route('/{record}/edit'),
         ];
     }
+
 }

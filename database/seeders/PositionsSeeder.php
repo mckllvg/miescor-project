@@ -20,6 +20,8 @@ class PositionsSeeder extends Seeder
             DB::disableQueryLog();
             LazyCollection::make(function () use ($csvPath) {
                 $file = fopen($csvPath, 'r');
+                // Skip the header row
+                fgetcsv($file, 4096);
                 while (($line = fgetcsv($file, 4096)) !== false) {
                     $dataString = implode(',', $line);
                     $row = explode(',', $dataString);

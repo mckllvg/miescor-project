@@ -1,14 +1,15 @@
-Accountant
-Lead Accountant
-Cashier
-Warehouseman
-Project Control Engineer
-Logistics Staff
-Procurement Staff
-HR Business Partner
-Project Administrator
-Logistics Lead
-Payroll Officer
-Treasury Staff
-Trading Business Partner
-Treasury Lead
+Positions,Position_ID
+Accountant,1
+Lead Accountant,2
+Cashier,3
+Warehouseman,4
+Project Control Engineer,5
+Logistics Staff,6
+Procurement Staff,7
+HR Business Partner,8
+Project Administrator,9
+Logistics Lead,10
+Payroll Officer,11
+Treasury Staff,12
+Trading Business Partner,13
+Treasury Lead,14

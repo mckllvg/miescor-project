@@ -10,6 +10,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class PermissionResource extends Resource
 {
@@ -69,8 +70,4 @@ class PermissionResource extends Resource
         ];
     }
 
-    public static function canCreate(): bool
-    {
-        return true;
-    }
 }

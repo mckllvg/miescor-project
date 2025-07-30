@@ -108,4 +108,5 @@ class WBSResource extends Resource
             'edit' => Pages\EditWBS::route('/{record}/edit'),
         ];
     }
+
 }

@@ -63,26 +63,19 @@ class UserSeeder extends Seeder
         //     });
 
         // Create additional users with specific roles for testing
-        User::create([
+        $requestor = User::create([
             'name' => 'Admin User',
             'email' => 'ictojt@miescor.ph',
             'password' => Hash::make('password'),
-            'role' => 'admin',
         ]);
+        $requestor->assignRole('requestor');
 
-        User::create([
+        $approver = User::create([
             'name' => 'JC Llobrera',
             'email' => 'jclllobrera@miescor.ph',
             'password' => Hash::make('password'),
-            'role' => 'approver',
         ]);
-
-        User::create([
-            'name' => 'Jhoffer Arroyo',
-            'email' => 'jparroyo@miescor.ph',
-            'password' => Hash::make('password'),
-            'role' => 'approver',
-        ]);
+        $approver->assignRole('approver');
 
 
     }

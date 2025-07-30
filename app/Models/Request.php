@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Filament\Notifications\Notification;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Mail;
 use App\Mail\SAPApproval;
 use App\Mail\SAPRequestor;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Database\Eloquent\Model;
+use Filament\Notifications\Notification;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 
 class Request extends Model
 {
@@ -165,5 +167,22 @@ class Request extends Model
     public function scopeForSAPProcessing($query)
     {
         return $query->where('status', 'approved')->whereNull('sap_processed_at');
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->with(['user', 'position', 'approver']);
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        $user = Auth::user();
+        if (!$user) return false;
+        
+        // Show to superadmin, requestor, and approver roles
+        return $user->hasRole('superadmin') || 
+               $user->hasRole('requestor') || 
+               $user->hasRole('approver');
     }
 }

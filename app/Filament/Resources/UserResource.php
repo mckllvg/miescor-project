@@ -191,4 +191,5 @@ class UserResource extends Resource
             'view' => Pages\ViewUser::route('/{record}/view'),
         ];
     }
+
 }

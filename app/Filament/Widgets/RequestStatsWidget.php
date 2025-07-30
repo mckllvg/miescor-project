@@ -8,6 +8,11 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class RequestStatsWidget extends BaseWidget
 {
+    public static function canView(): bool
+    {
+        return \Illuminate\Support\Facades\Auth::user()?->hasPermissionTo('view-request') ?? false;
+    }
+
     protected function getStats(): array
     {
         return [

@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 
 class SAPPermission extends Model
 {
@@ -27,6 +29,25 @@ class SAPPermission extends Model
     public function position()
     {
         return $this->belongsTo(Position::class);
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        $user = Auth::user();
+        if (!$user) return false;
+        
+        // Explicitly hide from requestors and approvers
+        if ($user->hasRole('requestor') || $user->hasRole('approver')) {
+            return false;
+        }
+        
+        // Only show to superadmin
+        return $user->hasRole('superadmin');
     }
 
 }

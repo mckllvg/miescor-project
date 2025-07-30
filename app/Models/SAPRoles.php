@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Auth;
 
 class SAPRoles extends Model
 {
@@ -22,5 +24,16 @@ class SAPRoles extends Model
     public function request():BelongsTo
     {
         return $this->belongsTo(Request::class);
+    }
+
+    
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery();
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return Auth::user()?->hasRole('superadmin') ?? false;
     }
 }
