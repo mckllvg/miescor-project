@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\RequestResource\Pages;
 
-use App\Filament\Resources\RequestResource;
 use Filament\Actions;
-use Filament\Resources\Pages\EditRecord;
+use Filament\Forms\Form;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
-use Filament\Forms\Form;
+use Filament\Resources\Pages\EditRecord;
+use App\Filament\Resources\RequestResource;
 
 class EditRequest extends EditRecord
 {
@@ -86,27 +87,38 @@ class EditRequest extends EditRecord
                 ->label('Approve')
                 ->icon('heroicon-o-check-circle')
                 ->color('success')
-                ->visible(fn ($record) => $record && $record->status === 'pending')
+                ->visible(fn ($record) =>
+                    $record &&
+                    $record->status === 'pending' &&
+                    (Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                )
                 ->form([
                     Textarea::make('approval_notes')
                         ->label('Approval Notes')
                         ->placeholder('Optional notes for approval...')
                 ])
                 ->action(function ($data) {
+                    abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
+        
                     $this->record->approve($data['approval_notes'] ?? null);
-                    
+        
                     Notification::make()
                         ->title('Request Approved')
                         ->success()
                         ->send();
-                        
+        
                     $this->redirect($this->getResource()::getUrl('index'));
                 }),
+        
             Actions\Action::make('reject')
                 ->label('Reject')
                 ->icon('heroicon-o-x-circle')
                 ->color('danger')
-                ->visible(fn ($record) => $record && $record->status === 'pending')
+                ->visible(fn ($record) =>
+                    $record &&
+                    $record->status === 'pending' &&
+                    (Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
+                )
                 ->form([
                     Textarea::make('approval_notes')
                         ->label('Rejection Reason')
@@ -114,13 +126,15 @@ class EditRequest extends EditRecord
                         ->placeholder('Please provide a reason for rejection...')
                 ])
                 ->action(function ($data) {
+                    abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
+        
                     $this->record->reject($data['approval_notes']);
-                    
+        
                     Notification::make()
                         ->title('Request Rejected')
                         ->success()
                         ->send();
-                        
+        
                     $this->redirect($this->getResource()::getUrl('index'));
                 }),
         ];

@@ -42,7 +42,6 @@ class SAPApproval extends Page
                     ->icon('heroicon-o-check')
                     ->color('success')
                     ->action(function () {
-                        // ✅ Role check inside the action
                         abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
             
                         $this->record->status = 'approved';

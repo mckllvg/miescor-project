@@ -19,8 +19,11 @@ use App\Policies\PositionPolicy;
 use App\Policies\SAPRolesPolicy;
 use App\Policies\CostCenterPolicy;
 use App\Policies\PermissionPolicy;
+use App\Policies\ActivityLogPolicy;
 use App\Policies\SAPPermissionPolicy;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Activitylog\Models\Activity;
+use App\Policies\ActivityPolicy;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -28,6 +31,7 @@ class AuthServiceProvider extends ServiceProvider
      * Register services.
      */
     protected $policies = [
+        Activity::class => ActivityPolicy::class,
         CostCenter::class => CostCenterPolicy::class,
         Permission::class => PermissionPolicy::class,
         Position::class => PositionPolicy::class,
@@ -37,11 +41,6 @@ class AuthServiceProvider extends ServiceProvider
         SAPRoles::class => SAPRolesPolicy::class,
         User::class => UserPolicy::class,
         WBS::class => WBSPolicy::class,
-        
-        
-        
-        
-
 
     ];
 
