@@ -20,64 +20,64 @@ class EditRequest extends EditRecord
         return $this->record->reference_number ?? 'Edit Request';
     }
 
-    public function form(Form $form): Form
-    {
-        return $form
-            ->schema([
-                \Filament\Forms\Components\Section::make('Employee Personal Details')
-                    ->schema([
-                        \Filament\Forms\Components\Select::make('user_id')
-                            ->options(\App\Models\User::query()->pluck('name', 'id'))
-                            ->searchable()
-                            ->required()
-                            ->label('Employee Name')
-                            ->disabled()
-                            ->dehydrated()
-                            ->live()
-                            ->reactive()
-                            ->afterStateUpdated(function (\Filament\Forms\Get $get, \Filament\Forms\Set $set) {
-                                $user = $get('user_id');
-                                if ($user){
-                                    $user = \App\Models\User::find($user);
-                                    $set('email', $user->email);
-                                    $set('personnel_no', $user->personnel_no);
-                                    $set('name', $user->name);
-                                } else{
-                                    $set('email', null);
-                                    $set('personnel_no', null);
-                                    $set('name', null);
-                                }
-                            }),
+    // public function form(Form $form): Form
+    // {
+    //     return $form
+    //         ->schema([
+    //             \Filament\Forms\Components\Section::make('Employee Personal Details')
+    //                 ->schema([
+    //                     \Filament\Forms\Components\Select::make('user_id')
+    //                         ->options(\App\Models\User::query()->pluck('name', 'id'))
+    //                         ->searchable()
+    //                         ->required()
+    //                         ->label('Employee Name')
+    //                         ->disabled()
+    //                         ->dehydrated()
+    //                         ->live()
+    //                         ->reactive()
+    //                         ->afterStateUpdated(function (\Filament\Forms\Get $get, \Filament\Forms\Set $set) {
+    //                             $user = $get('user_id');
+    //                             if ($user){
+    //                                 $user = \App\Models\User::find($user);
+    //                                 $set('email', $user->email);
+    //                                 $set('personnel_no', $user->personnel_no);
+    //                                 $set('name', $user->name);
+    //                             } else{
+    //                                 $set('email', null);
+    //                                 $set('personnel_no', null);
+    //                                 $set('name', null);
+    //                             }
+    //                         }),
 
-                        \Filament\Forms\Components\TextInput::make('email')
-                            ->required()
-                            ->maxLength(255)
-                            ->disabled(),
-                        \Filament\Forms\Components\TextInput::make('personnel_no')
-                            ->maxLength(255)
-                            ->label('Personnel Number')
-                            ->disabled(),
-                        \Filament\Forms\Components\Select::make('position_id')
-                            ->options(\App\Models\Position::query()->pluck('position', 'id'))
-                            ->searchable()
-                            ->required()
-                            ->label('Position')
-                            ->reactive(),
-                        \Filament\Forms\Components\TextInput::make('costcenter_id')
-                            ->maxLength(255)
-                            ->label('Cost Center'),
-                        \Filament\Forms\Components\TextInput::make('wbs_id')
-                            ->required()
-                            ->maxLength(255)
-                            ->label('WBS'),
-                        \Filament\Forms\Components\Hidden::make('approver_id')
-                            ->default(function () {
-                                return \App\Models\User::where('role', 'approver')->first()?->id;
-                            }),
-                    ])
-                    ->columns(2),
-            ]);
-    }
+    //                     \Filament\Forms\Components\TextInput::make('email')
+    //                         ->required()
+    //                         ->maxLength(255)
+    //                         ->disabled(),
+    //                     \Filament\Forms\Components\TextInput::make('personnel_no')
+    //                         ->maxLength(255)
+    //                         ->label('Personnel Number')
+    //                         ->disabled(),
+    //                     \Filament\Forms\Components\Select::make('position_id')
+    //                         ->options(\App\Models\Position::query()->pluck('position', 'id'))
+    //                         ->searchable()
+    //                         ->required()
+    //                         ->label('Position')
+    //                         ->reactive(),
+    //                     \Filament\Forms\Components\TextInput::make('costcenter_id')
+    //                         ->maxLength(255)
+    //                         ->label('Cost Center'),
+    //                     \Filament\Forms\Components\TextInput::make('wbs_id')
+    //                         ->required()
+    //                         ->maxLength(255)
+    //                         ->label('WBS'),
+    //                     \Filament\Forms\Components\Hidden::make('approver_id')
+    //                         ->default(function () {
+    //                             return \App\Models\User::where('role', 'approver')->first()?->id;
+    //                         }),
+    //                 ])
+    //                 ->columns(2),
+    //         ]);
+    // }
 
     protected function getHeaderActions(): array
     {
@@ -92,11 +92,6 @@ class EditRequest extends EditRecord
                     $record->status === 'pending' &&
                     (Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'))
                 )
-                ->form([
-                    Textarea::make('approval_notes')
-                        ->label('Approval Notes')
-                        ->placeholder('Optional notes for approval...')
-                ])
                 ->action(function ($data) {
                     abort_unless(Auth::user()->hasRole('approver') || Auth::user()->hasRole('superadmin'), 403);
         

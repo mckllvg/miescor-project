@@ -38,7 +38,7 @@ class SAPPermissionResource extends Resource
                 Forms\Components\Select::make('role_id')
                     ->options(Position::all()->pluck('position', 'id'))
                     ->required()
-                    ->label('Position')
+                    ->label('Job Position')
                     ->searchable(),
                 Forms\Components\TextInput::make('name')
                     ->required()
@@ -56,11 +56,11 @@ class SAPPermissionResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                Tables\Columns\TextColumn::make('position.position')
                     ->label('Job Position')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('role.name')
+                Tables\Columns\TextColumn::make('name')
                     ->label('SAP Role')
                     ->searchable()
                     ->sortable(),

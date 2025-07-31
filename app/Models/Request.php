@@ -20,6 +20,7 @@ class Request extends Model
         'name',
         'email',
         'personnel_no',
+        'company',
         'position_id',
         'sap_role_id',
         'wbs_id',
@@ -63,6 +64,7 @@ class Request extends Model
     }
 
     protected $casts = [
+        'sap_role_id' => 'array',
         'approved_at' => 'datetime',
         'rejected_at' => 'datetime',
         'sap_processed_at' => 'datetime',
@@ -184,5 +186,19 @@ class Request extends Model
         return $user->hasRole('superadmin') || 
                $user->hasRole('requestor') || 
                $user->hasRole('approver');
+    }
+
+    public function getSdTicketNoAttribute(): string
+    {
+        $prefix = match (strtolower($this->company ?? '')) {
+            'miescor' => 'MI',
+            'mbi' => 'MB',
+            'mli' => 'ML',
+            default => '',
+        };
+    
+        $number = $this->personnel_no ?? '';
+    
+        return $prefix . $number;
     }
 }
