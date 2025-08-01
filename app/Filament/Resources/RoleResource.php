@@ -32,6 +32,7 @@ class RoleResource extends Resource
                     ->minLength(2)
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
+
                 Select::make('Permission')
                     ->multiple()
                     ->searchable()
@@ -49,6 +50,7 @@ class RoleResource extends Resource
             ->emptyStateDescription('Once you create your first role, it will appear here.')
             ->columns([
                 TextColumn::make('name'),
+                
                 TextColumn::make('permissions.name')
                     ->listWithLineBreaks()
             ])

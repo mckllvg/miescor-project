@@ -243,6 +243,7 @@ class RequestResource extends Resource
             ->actions([
                 Tables\Actions\EditAction::make()
                     ->visible(fn ($record) => $record && $record->status === 'pending'),
+                    
                 Action::make('approve')
                     ->label('Approve')
                     ->icon('heroicon-o-check-circle')
@@ -254,6 +255,7 @@ class RequestResource extends Resource
                     )
                     ->url(fn ($record) => static::getUrl('sap-approval', ['record' => $record]))
                     ->openUrlInNewTab(false),
+
                 Action::make('mark_sap_processed')
                     ->label('Mark as SAP Processed')
                     ->icon('heroicon-o-check')

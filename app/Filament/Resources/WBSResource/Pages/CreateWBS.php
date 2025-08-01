@@ -9,6 +9,8 @@ use Filament\Notifications\Notification;
 
 class CreateWBS extends CreateRecord
 {
+    protected static ?string $title = 'Create WBS';
+
     protected static string $resource = WBSResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

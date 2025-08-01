@@ -8,6 +8,7 @@ use App\Models\Request;
 use Filament\Forms\Form;
 use App\Mail\SAPRequestor;
 use Filament\Actions\Action;
+use App\Models\SAPPermission;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\Page;
 use Illuminate\Support\Facades\Auth;
@@ -32,6 +33,15 @@ class SAPApproval extends Page
     public function getReferenceNumber(): ?string
     {
         return $this->record->reference_number ?? null;
+    }
+
+    public function getSapRolesProperty(): array
+    {
+        $ids = is_array($this->record->sap_role_id)
+            ? $this->record->sap_role_id
+            : explode(',', $this->record->sap_role_id ?? '');
+    
+        return SAPPermission::whereIn('id', $ids)->pluck('name')->toArray();
     }
 
     public function getHeaderActions(): array

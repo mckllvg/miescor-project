@@ -9,6 +9,8 @@ use Filament\Notifications\Notification;
 
 class CreateSAPPermission extends CreateRecord
 {
+    protected static ?string $title = 'Create SAP Permission';
+
     protected static string $resource = SAPPermissionResource::class;
 
     protected function getRedirectUrl(): string

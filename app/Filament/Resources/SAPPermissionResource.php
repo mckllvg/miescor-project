@@ -40,14 +40,21 @@ class SAPPermissionResource extends Resource
                     ->required()
                     ->label('Job Position')
                     ->searchable(),
+
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255)
                     ->label('Permission Name'),
-                Forms\Components\TextInput::make('company')
-                    ->required()
-                    ->maxLength(255)
-                    ->label('Company'),
+
+                Forms\Components\Select::make('company')
+                    ->label('Company')
+                    ->options(
+                        \App\Models\SAPPermission::query()
+                            ->select('company')
+                            ->distinct()
+                            ->orderBy('company')
+                            ->pluck('company', 'company')
+                    )
             ])
                 ]);
     }
@@ -60,10 +67,12 @@ class SAPPermissionResource extends Resource
                     ->label('Job Position')
                     ->searchable()
                     ->sortable(),
+
                 Tables\Columns\TextColumn::make('name')
                     ->label('SAP Role')
                     ->searchable()
                     ->sortable(),
+                    
                 Tables\Columns\TextColumn::make('company')
                     ->label('Company')
                     ->searchable()

@@ -22,16 +22,29 @@
                     <label class="block text-sm font-medium text-gray-700">Personnel Number</label>
                     <p class="mt-1 text-sm text-gray-900">{{ $this->record->personnel_no }}</p>
                 </div>
-                
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Company</label>
+                    <p class="mt-1 text-sm text-gray-900">{{ $this->record->company }}</p>
+                </div>
+
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Position</label>
                     <p class="mt-1 text-sm text-gray-900">{{ $this->record->position->position ?? 'N/A' }}</p>
                 </div>
-{{-- 
+
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Role</label>
-                    <p class="mt-1 text-sm text-gray-900">{{ $this->record->role->role ?? 'N/A' }}</p>
-                </div> --}}
+                    <label class="block text-sm font-medium text-gray-700">SAP Roles</label>
+                    <div class="mt-1 flex flex-wrap gap-2">
+                        @forelse ($this->sapRoles as $role)
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 text-gray-800 text-sm">
+                                {{ $role }}
+                            </span>
+                        @empty
+                            <p class="text-sm text-gray-500">No roles assigned</p>
+                        @endforelse
+                    </div>
+                </div>
                 
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Cost Center</label>

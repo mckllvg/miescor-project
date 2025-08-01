@@ -9,6 +9,8 @@ use Filament\Notifications\Notification;
 
 class EditWBS extends EditRecord
 {
+    protected static ?string $title = 'Edit WBS';
+    
     protected static string $resource = WBSResource::class;
 
     protected function getHeaderActions(): array

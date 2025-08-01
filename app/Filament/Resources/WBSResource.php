@@ -33,10 +33,12 @@ class WBSResource extends Resource
                 ->label('Project Name')
                 ->sortable()
                 ->searchable(),
+
                 Tables\Columns\TextColumn::make('project_desc')
                 ->label('Project Description')
                 ->sortable()
                 ->searchable(), 
+                
                 Tables\Columns\TextColumn::make('wbs')
                 ->label('WBS')
                 ->sortable()

@@ -9,6 +9,9 @@ use Filament\Notifications\Notification;
 
 class EditSAPRoles extends EditRecord
 {
+
+    protected static ?string $title = 'Edit SAP Role';
+
     protected static string $resource = SAPRolesResource::class;
 
     protected function getHeaderActions(): array
