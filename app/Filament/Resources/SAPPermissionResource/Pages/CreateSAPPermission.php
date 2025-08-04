@@ -23,6 +23,7 @@ class CreateSAPPermission extends CreateRecord
         return Notification::make()
             ->success()
             ->title('SAP Permission Added')
-            ->body('The SAP permission has been added successfully.');
+            ->body('The SAP permission has been added successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

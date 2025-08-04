@@ -25,6 +25,7 @@ class CreateRequest extends CreateRecord
         return Notification::make()
             ->success()
             ->title(' SAP Request has been created')
-            ->body('The SAP request has been created successfully.');
+            ->body('The SAP request has been created successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

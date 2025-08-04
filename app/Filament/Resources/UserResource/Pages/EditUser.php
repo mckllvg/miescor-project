@@ -29,6 +29,7 @@ class EditUser extends EditRecord
             ->title('User Updated')
             ->success()
             ->body('A user has been successfully updated.')
-            ->send();
+            ->send()
+            ->sendToDatabase(auth()->user());
     }
 }

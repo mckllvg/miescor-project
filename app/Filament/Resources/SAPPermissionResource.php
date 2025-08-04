@@ -23,6 +23,7 @@ class SAPPermissionResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-lock-closed';
     protected static ?string $navigationGroup = 'SAP';
     protected static ?string $pluralModelLabel = 'SAP Permissions';
+    protected static ?int $navigationSort = 3;
     
     public static function getNavigationLabel(): string
     {
@@ -44,7 +45,7 @@ class SAPPermissionResource extends Resource
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255)
-                    ->label('Permission Name'),
+                    ->label('SAP Role'),
 
                 Forms\Components\Select::make('company')
                     ->label('Company')

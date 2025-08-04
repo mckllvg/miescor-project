@@ -29,7 +29,6 @@ use App\Filament\Resources\RequestResource\RelationManagers;
 class RequestResource extends Resource
 {
     protected static ?string $model = Request::class;
-    protected static ?string $navigationIcon = 'heroicon-o-folder-plus';
     protected static ?string $navigationGroup = 'Request Management';
     protected static ?string $pluralModelLabel = 'SAP Requests';
     

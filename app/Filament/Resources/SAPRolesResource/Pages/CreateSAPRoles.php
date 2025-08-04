@@ -24,6 +24,7 @@ class CreateSAPRoles extends CreateRecord
         return Notification::make()
             ->success()
             ->title('SAP Role Added')
-            ->body('The SAP role has been added successfully.');
+            ->body('The SAP role has been added successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

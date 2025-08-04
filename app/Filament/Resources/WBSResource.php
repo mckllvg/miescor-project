@@ -16,7 +16,6 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class WBSResource extends Resource
 {
     protected static ?string $model = WBS::class;
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $pluralModelLabel = 'WBS';
     protected static ?string $navigationGroup = 'Project Management';
 
@@ -30,7 +29,7 @@ class WBSResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('project_name')
-                ->label('Project Name')
+                ->label('Project Definition')
                 ->sortable()
                 ->searchable(),
 
@@ -40,7 +39,7 @@ class WBSResource extends Resource
                 ->searchable(), 
                 
                 Tables\Columns\TextColumn::make('wbs')
-                ->label('WBS')
+                ->label('Description')
                 ->sortable()
                 ->searchable(),
             ])
@@ -67,7 +66,7 @@ class WBSResource extends Resource
                     Forms\Components\TextInput::make('project_name')
                                 ->required()
                                 ->maxLength(255)
-                                ->label('Project Name'),
+                                ->label('Project Definition'),
                     Forms\Components\TextInput::make('project_desc')
                                 ->required()
                                 ->maxLength(255)
@@ -75,7 +74,7 @@ class WBSResource extends Resource
                     Forms\Components\TextInput::make('wbs')
                                 ->required()
                                 ->maxLength(255)
-                                ->label('WBS'),
+                                ->label('Description'),
             ])
             ->columnspan([
                 'default' => 1,

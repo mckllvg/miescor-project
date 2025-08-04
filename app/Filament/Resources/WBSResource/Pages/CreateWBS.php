@@ -30,7 +30,8 @@ class CreateWBS extends CreateRecord
         return Notification::make()
             ->success()
             ->title('WBS Added')
-            ->body('The WBS has been added successfully.');
+            ->body('The WBS has been added successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }
 

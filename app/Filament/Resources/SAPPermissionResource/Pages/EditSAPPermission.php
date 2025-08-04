@@ -30,6 +30,7 @@ class EditSAPPermission extends EditRecord
         return Notification::make()
             ->success()
             ->title('SAP Permission Updated')
-            ->body('The SAP permission has been updated successfully.');
+            ->body('The SAP permission has been updated successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

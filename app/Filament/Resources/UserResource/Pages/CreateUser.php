@@ -22,7 +22,8 @@ class CreateUser extends CreateRecord
             ->title('New User Created')
             ->info()
             ->body('A new user has been added.')
-            ->send();
+            ->send()
+            ->sendToDatabase(auth()->user());
     }
 
 }

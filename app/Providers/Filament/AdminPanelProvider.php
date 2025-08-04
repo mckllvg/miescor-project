@@ -45,6 +45,18 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Pages\Dashboard::class,
             ])
+            ->navigationGroups([
+                NavigationGroup::make()
+                    ->label('Project Management')
+                    ->icon('heroicon-o-briefcase'),
+                NavigationGroup::make()
+                    ->label('Request Management')
+                    ->icon('heroicon-o-folder-plus'),
+                NavigationGroup::make()
+                    ->label('SAP'),
+                NavigationGroup::make()
+                    ->label('Settings'),
+            ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 Widgets\AccountWidget::class,

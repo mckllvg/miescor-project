@@ -129,7 +129,6 @@ class EditRequest extends EditRecord
                         ->title('Request Rejected')
                         ->success()
                         ->send();
-        
                     $this->redirect($this->getResource()::getUrl('index'));
                 }),
         ];

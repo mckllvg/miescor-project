@@ -19,6 +19,7 @@ class SAPRolesResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-user';
     protected static ?string $navigationGroup = 'SAP';
     protected static ?string $pluralModelLabel = 'SAP Roles';
+    protected static ?int $navigationSort = 2;
 
     public static function getNavigationLabel(): string
     {

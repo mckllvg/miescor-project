@@ -37,6 +37,7 @@ class EditWBS extends EditRecord
         return Notification::make()
             ->success()
             ->title('WBS Updated')
-            ->body('The WBS has been updated successfully.');
+            ->body('The WBS has been updated successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

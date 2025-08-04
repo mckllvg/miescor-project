@@ -28,6 +28,8 @@ class CreateCostCenter extends CreateRecord
         return Notification::make()
             ->success()
             ->title('Cost Center Added')
-            ->body('The cost center has been added successfully.');
+            ->body('The cost center has been added successfully.')
+            ->sendToDatabase(auth()->user());
     }
+
 }

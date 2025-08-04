@@ -16,7 +16,6 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class CostCenterResource extends Resource
 {
     protected static ?string $model = CostCenter::class;
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationGroup = 'Project Management';
     
 

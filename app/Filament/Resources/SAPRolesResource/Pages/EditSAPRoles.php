@@ -31,6 +31,7 @@ class EditSAPRoles extends EditRecord
         return Notification::make()
             ->success()
             ->title('SAP Role Updated')
-            ->body('The SAP role has been updated successfully.');
+            ->body('The SAP role has been updated successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

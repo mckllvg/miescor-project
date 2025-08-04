@@ -21,6 +21,7 @@ class CreatePosition extends CreateRecord
         return Notification::make()
             ->success()
             ->title('Job position added')
-            ->body('The job position has been added successfully.');
+            ->body('The job position has been added successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

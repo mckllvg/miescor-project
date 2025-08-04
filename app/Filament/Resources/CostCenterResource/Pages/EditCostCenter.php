@@ -35,6 +35,7 @@ class EditCostCenter extends EditRecord
         return Notification::make()
             ->success()
             ->title('Cost Center Updated')
-            ->body('The cost center has been updated successfully.');
+            ->body('The cost center has been updated successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }

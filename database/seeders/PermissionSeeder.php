@@ -79,7 +79,7 @@ class PermissionSeeder extends Seeder
 
         $requestorRole = Role::firstOrCreate(['name' => 'requestor']);
         $requestorRole->givePermissionTo([
-            'create-request','view-request','update-request','delete-request',
+            'create-request','view-request',
         ]);
 
         $approverRole = Role::firstOrCreate(['name' => 'approver']);

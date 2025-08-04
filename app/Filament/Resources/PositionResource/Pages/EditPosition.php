@@ -28,6 +28,7 @@ class EditPosition extends EditRecord
         return Notification::make()
             ->success()
             ->title('Position Updated')
-            ->body('The job position has been updated successfully.');
+            ->body('The job position has been updated successfully.')
+            ->sendToDatabase(auth()->user());
     }
 }
