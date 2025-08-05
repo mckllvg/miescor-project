@@ -2,16 +2,23 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Forms;
+use Filament\Tables;
+use Filament\Forms\Form;
+use App\Models\CostCenter;
+use Filament\Tables\Table;
+use Filament\Resources\Resource;
+use Filament\Forms\FormsComponent;
+use Filament\Forms\Components\Section;
+use Filament\Pages\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\TextInput;
+use Illuminate\Database\Eloquent\Builder;
+use Filament\Tables\Actions\BulkActionGroup;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\CostCenterResource\Pages;
 use App\Filament\Resources\CostCenterResource\RelationManagers;
-use App\Models\CostCenter;
-use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Tables\Actions\DeleteBulkAction;
 
 class CostCenterResource extends Resource
 {
@@ -25,6 +32,10 @@ class CostCenterResource extends Resource
             ->schema([
                 Forms\Components\Section::make('Cost Center Details')
                 ->schema([
+                    Forms\Components\TextInput::make('costcenter_name')
+                            ->required()
+                            ->maxLength(255)
+                            ->label('Cost Center ID'),
                     Forms\Components\TextInput::make('costcenter_desc')
                             ->required()
                             ->maxLength(255)
@@ -37,6 +48,10 @@ class CostCenterResource extends Resource
     {
         return $table
             ->columns([
+            Tables\Columns\TextColumn::make('costcenter_name')
+                ->label('Cost Center ID')
+                ->sortable()
+                ->searchable(),
                 Tables\Columns\TextColumn::make('costcenter_desc')
                 ->label('Cost Center')
                 ->sortable()

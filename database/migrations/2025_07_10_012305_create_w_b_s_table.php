@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('w_b_s', function (Blueprint $table) {
             $table->id();
-            $table->string('project_name');
+            $table->string('project_name')->unique();
             $table->string('project_desc');
             $table->string('wbs');
-            $table->string('created_by');
+            $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
             $table->timestamps();
         });

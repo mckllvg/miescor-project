@@ -12,9 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('cost_centers', function (Blueprint $table) {
-            $table->id();
-            $table->string('costcenter_desc')->default();
-            $table->string('created_by');
+            $table->string('id')->primary();
+            $table->string('costcenter_name')->unique();
+            $table->string('costcenter_desc');
+            $table->string('created_by')->nullable();
             $table->string('updated_by')->nullable();
             $table->timestamps();
         });

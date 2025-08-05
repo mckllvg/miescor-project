@@ -22,7 +22,8 @@ class DatabaseSeeder extends Seeder
                 PositionsSeeder::class,
                 SAPRolesSeeder::class,
                 SAPPermissionSeeder::class,
-                // WBSSeeder::class,
+                WBSSeeder::class,
+                CostCenterSeeder::class,
             ]);
     }
 }

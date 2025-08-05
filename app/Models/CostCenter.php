@@ -10,6 +10,7 @@ class CostCenter extends Model
 {
     protected $fillable = [
         'id',
+        'costcenter_name',
         'costcenter_desc',
         'created_by',
         'updated_by',
