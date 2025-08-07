@@ -2,16 +2,17 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\SAPUsersResource\Pages;
-use App\Filament\Resources\SAPUsersResource\RelationManagers;
-use App\Models\SAPUsers;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
+use App\Models\SAPUsers;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
+use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\SAPUsersResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\SAPUsersResource\RelationManagers;
+use Filament\Tables\Filters\SelectFilter;
 
 class SAPUsersResource extends Resource
 {
@@ -53,8 +54,8 @@ class SAPUsersResource extends Resource
                         Forms\Components\Select::make('status')
                             ->label('Status')
                             ->options([
-                                'active' => 'Active',
-                                'inactive' => 'Inactive',
+                                'Active' => 'Active',
+                                'Inactive' => 'Inactive',
                             ])
                             ->default('Active')
                             ->required(),
@@ -95,9 +96,15 @@ class SAPUsersResource extends Resource
                 Tables\Columns\TextColumn::make('status')
                     ->label('Status')
                     ->searchable()
-                    ->sortable(),
-            ])->filters([
-                //
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                Tables\Filters\SelectFilter::make('status')
+                    ->options([
+                        'Active' => 'Active',
+                        'Inactive' => 'Inactive',
+                    ]),
             ])->headerActions([
                 //
             ])->actions([
@@ -108,9 +115,6 @@ class SAPUsersResource extends Resource
                 ]),
             ])->emptyStateActions([
                //
-            ])
-            ->filters([
-                //
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

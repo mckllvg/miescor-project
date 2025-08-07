@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('cost_center')->nullable();
             $table->string('wbs')->nullable();
             $table->string('company')->nullable();
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->enum('status', ['Active', 'Inactive'])->default('Active');
             $table->timestamps();
         });
     }

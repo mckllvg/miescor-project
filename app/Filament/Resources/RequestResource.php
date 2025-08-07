@@ -8,15 +8,22 @@ use Filament\Tables;
 use App\Models\Request;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use App\Models\Position;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use App\Models\SAPPermission;
+use Illuminate\Support\Carbon;
 use Filament\Resources\Resource;
 use Tables\Columns\DateTimeColumn;
 use Filament\Tables\Actions\Action;
 use Illuminate\Support\Facades\Auth;
+use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Actions\BulkAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use App\Filament\Exports\RequestExporter;
 use Filament\Tables\Actions\ExportAction;
@@ -243,6 +250,36 @@ class RequestResource extends Resource
                         'rejected' => 'Rejected',
                         'completed' => 'Completed',
                     ]),
+
+                Tables\Filters\Filter::make('created_at')
+                    ->form([
+                        Forms\Components\DatePicker::make('created_at')
+                            ->placeholder(fn ($state): string => 'Dec 18, ' . now()->subYear()->format('Y')),
+                        Forms\Components\DatePicker::make('updated_at')
+                            ->placeholder(fn ($state): string => now()->format('M d, Y')),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['created_at'] ?? null,
+                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                            )
+                            ->when(
+                                $data['updated_at'] ?? null,
+                                fn (Builder $query, $date): Builder => $query->whereDate('updated_at', '<=', $date),
+                            );
+                    })
+                    ->indicateUsing(function (array $data): array {
+                        $indicators = [];
+                        if ($data['created_at'] ?? null) {
+                            $indicators['created_at'] = 'Created at ' . Carbon::parse($data['created_at'])->toFormattedDateString();
+                        }
+                        if ($data['updated_at'] ?? null) {
+                            $indicators['updated_at'] = 'Updated at ' . Carbon::parse($data['updated_at'])->toFormattedDateString();
+                        }
+
+                        return $indicators;
+                    }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make()
