@@ -46,14 +46,10 @@ class SAPUsersResource extends Resource
                             ->label('WBS')
                             ->required()
                             ->maxLength(255),
-                        Forms\Components\Select::make('company')
+                        Forms\Components\TextInput::make('company')
                             ->label('Company')
                             ->required()
-                             ->options([
-                                'MIESCOR',
-                                'MBI',
-                                'MLI',
-                             ]),
+                            ->maxLength(255),
                         Forms\Components\Select::make('status')
                             ->label('Status')
                             ->options([
