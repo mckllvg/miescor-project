@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Request;
 use App\Models\Position;
 use App\Models\SAPRoles;
+use App\Models\SAPUsers;
 use App\Models\CostCenter;
 use App\Models\Permission;
 use App\Policies\WBSPolicy;
@@ -15,15 +16,16 @@ use App\Policies\RolePolicy;
 use App\Policies\UserPolicy;
 use App\Models\SAPPermission;
 use App\Policies\RequestPolicy;
+use App\Policies\ActivityPolicy;
 use App\Policies\PositionPolicy;
 use App\Policies\SAPRolesPolicy;
+use App\Policies\SAPUsersPolicy;
 use App\Policies\CostCenterPolicy;
 use App\Policies\PermissionPolicy;
 use App\Policies\ActivityLogPolicy;
 use App\Policies\SAPPermissionPolicy;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Activitylog\Models\Activity;
-use App\Policies\ActivityPolicy;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,7 @@ class AuthServiceProvider extends ServiceProvider
         SAPRoles::class => SAPRolesPolicy::class,
         User::class => UserPolicy::class,
         WBS::class => WBSPolicy::class,
+        SAPUsers::class => SAPUsersPolicy::class,
 
     ];
 

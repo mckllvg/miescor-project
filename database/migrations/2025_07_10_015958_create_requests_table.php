@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('personnel_no')->nullable();
             $table->string('company')->nullable();
             $table->foreignId('position_id')->nullable()->constrained()->onDelete('set null');
-            $table->string('sap_role_id');
+            $table->string('sap_role_id')->nullable();
             $table->string('wbs_id')->nullable();
             $table->string('costcenter_id')->nullable();
             $table->foreignId('approver_id')->nullable()->constrained('users')->onDelete('set null');

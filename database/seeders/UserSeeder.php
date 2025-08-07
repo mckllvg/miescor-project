@@ -70,12 +70,28 @@ class UserSeeder extends Seeder
         ]);
         $requestor->assignRole('requestor');
 
+        //   $requestor = User::create([
+        //     'name' => 'Service Desk',
+        //     'email' => 'ict.servicedesk@miescor.ph',
+        //     'password' => Hash::make('password'),
+        // ]);
+        // $requestor->assignRole('requestor');
+
         $approver = User::create([
             'name' => 'JC Llobrera',
             'email' => 'jclllobrera@miescor.ph',
             'password' => Hash::make('password'),
         ]);
         $approver->assignRole('approver');
+
+        // $approver = User::create([
+        //     'name' => 'Gonzales',
+        //     'email' => '',
+        //     'password' => Hash::make('password'),
+        // ]);
+        // $approver->assignRole('approver');
+
+
 
 
     }

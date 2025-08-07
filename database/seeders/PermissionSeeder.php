@@ -63,6 +63,11 @@ class PermissionSeeder extends Seeder
 
         Permission::firstOrCreate(['name' => 'view-logs']);
 
+        Permission::firstOrCreate(['name' => 'view-sap-users']);
+        Permission::firstOrCreate(['name' => 'create-sap-users']);
+        Permission::firstOrCreate(['name' => 'update-sap-users']);
+        Permission::firstOrCreate(['name' => 'delete-sap-users']);
+
         $this->command->info('Permissions created successfully!');
 
         $superadminRole = Role::firstOrCreate(['name' => 'superadmin']);
@@ -74,7 +79,8 @@ class PermissionSeeder extends Seeder
             'create-sap-roles','update-sap-roles','view-sap-roles','delete-sap-roles',
             'create-user','view-user','update-user','delete-user',
             'create-wbs','view-wbs','update-wbs','delete-wbs',
-            'view-logs',
+            'view-logs', 
+            'view-sap-users', 'create-sap-users', 'update-sap-users', 'delete-sap-users'
         ]);
 
         $requestorRole = Role::firstOrCreate(['name' => 'requestor']);
@@ -85,6 +91,7 @@ class PermissionSeeder extends Seeder
         $approverRole = Role::firstOrCreate(['name' => 'approver']);
         $approverRole->givePermissionTo([
             'create-request','view-request','update-request','delete-request',
+            'view-sap-users', 'create-sap-users', 'update-sap-users', 'delete-sap-users'
         ]);
 
         $userRole = Role::firstOrCreate(['name' => 'user']);

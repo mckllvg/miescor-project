@@ -68,6 +68,7 @@ class Request extends Model
         'approved_at' => 'datetime',
         'rejected_at' => 'datetime',
         'sap_processed_at' => 'datetime',
+        'sap_role_id' => 'array', 
     ];
 
     public function position(): BelongsTo

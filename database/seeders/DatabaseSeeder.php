@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
                 SAPPermissionSeeder::class,
                 WBSSeeder::class,
                 CostCenterSeeder::class,
+                SAPUsersSeeder::class,
             ]);
     }
 }

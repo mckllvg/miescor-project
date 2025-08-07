@@ -10,6 +10,7 @@ use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
+use App\Models\SAPPermission;
 use Filament\Resources\Resource;
 use Tables\Columns\DateTimeColumn;
 use Filament\Tables\Actions\Action;
@@ -131,11 +132,15 @@ class RequestResource extends Resource
                         Forms\Components\Select::make('sap_role_id')
                             ->label('SAP Roles')
                             ->multiple()
-                            ->options(\App\Models\SAPPermission::pluck('name', 'id')) // full map for display
+                            ->options(\App\Models\SAPPermission::pluck('name', 'id'))
                             ->disabled()
                             ->dehydrated()
-                            ->visible(fn (Forms\Get $get) => !empty($get('sap_role_id'))),
-                            
+                            ->visible(fn () => Auth::user()?->hasRole('superadmin')),
+
+                        Forms\Components\Hidden::make('sap_role_id')
+                            ->dehydrated()
+                            ->visible(fn () => !Auth::user()?->hasRole('superadmin')),
+                                                    
 
                         Forms\Components\TextInput::make('costcenter_id')
                             ->maxLength(255)
@@ -178,19 +183,19 @@ class RequestResource extends Resource
                     ->sortable()
                     ->toggleable(),
 
-                Tables\Columns\TextColumn::make('sap_role_id')
-                    ->label('SAP Roles')
-                    ->formatStateUsing(function ($state) {
-                        if (!$state) return [];
+                // Tables\Columns\TextColumn::make('sap_role_id')
+                //     ->label('SAP Roles')
+                //     ->formatStateUsing(function ($state) {
+                //         if (!$state) return [];
                 
-                        $ids = explode(',', $state);
-                        return \App\Models\SAPPermission::whereIn('id', $ids)->pluck('name');
-                    })
-                    ->badge()
-                    ->color('gray') // or use a closure to color-code by role
-                    ->sortable()
-                    ->searchable()
-                    ->limitList(3),
+                //         $ids = explode(',', $state);
+                //         return \App\Models\SAPPermission::whereIn('id', $ids)->pluck('name');
+                //     })
+                //     ->badge()
+                //     ->color('gray') // or use a closure to color-code by role
+                //     ->sortable()
+                //     ->searchable()
+                //     ->limitList(3),
                      
                     Tables\Columns\TextColumn::make('status')
                     ->label('Status')

@@ -41,16 +41,29 @@
         .button {
             display: inline-block;
             padding: 12px 24px;
-            background-color: #f97316;
             color: white;
             text-decoration: none;
             border-radius: 4px;
             font-size: 16px;
             font-weight: bold;
-            margin: 20px 0;
+            margin: 10px 10px 10px 0;
         }
         .button:hover {
-            background-color: #d65a00;
+            opacity: 0.9;
+        }
+        .button-approve {
+            background-color: #22c55e !important; /* green */
+            color: white !important;
+        }
+        .button-approve:hover {
+            background-color: #15803d !important;
+        }
+        .button-reject {
+            background-color: #ef4444 !important; /* red */
+            color: white !important;
+        }
+        .button-reject:hover {
+            background-color: #b91c1c !important;
         }
         @media screen and (max-width: 600px) {
             .email-container {
@@ -62,58 +75,60 @@
             .body-text {
                 font-size: 12px !important;
             }
+            .button {
+                display: block !important;
+                width: 100% !important;
+                text-align: center !important;
+                margin-bottom: 10px !important;
+            }
         }
     </style>
 </head>
-<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f7f7f7;">
-    <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #f7f7f7;">
+<body>
+    <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f7f7f7;">
         <tr>
             <td align="center" style="padding: 40px 20px;">
-                <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); text-align: left;">
+                <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
                     <tr>
-                        <td class="content-cell" style="padding: 30px; text-align: left;">
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                        <td class="content-cell" style="padding: 30px;">
+                            <table width="100%" role="presentation">
                                 <tr>
                                     <td style="text-align: left; padding-bottom: 10px;">
-                                        <img src="{{ $message->embed(public_path() . '/images/miescor/logo.png') }}" alt="MIESCOR Logo"
+                                        <img src="{{ $message->embed(public_path() . '/images/miescor/logo.png') }}" alt="MIESCOR Logo">
                                     </td>
                                 </tr>
                             </table>
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style="padding: 20px 0;">
-                                        <div style="border-top: 1px solid #e0e0e0; height: 1px; line-height: 1px; font-size: 1px;">&nbsp;</div>
-                                    </td>
-                                </tr>
-                            </table>
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
-                                <tr>
-                                    <td style="text-align: left;">
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            Dear Approver,
-                                        </p>
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            <strong>Reference Number:</strong> {{ $request->reference_number }}
-                                        </p>
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            A new SAP access request has been submitted and requires your approval.
-                                        </p>
-                                        <p style="font-size: 16px; color: #333333; margin-top: 10px; padding: 0; line-height: 1.5;">
-                                            Please review this request and take appropriate action:
-                                        </p>
-                                        <div style="text-align: center;">
-                                            <a href="{{ $approvalUrl }}" class="button">Review &amp; Approve/Reject Request</a>
-                                        </div>
-                                        <p style="font-size: 16px; color: #333333; margin: 0 0 15px 0; padding: 0; line-height: 1.5;">
-                                            Thank you.
-                                        </p>
-                                        <p class="body-text" style="font-size: 14px; color: #666666; margin: 25px 0 0 0; padding: 0; font-family: Arial, sans-serif; line-height: 1.5;">
-                                            If you encounter any technical issues with this notification or the employee portal, please contact our
-                                            <a href="mailto:ict.servicedesk@miescor.ph" class="contact-link">ICT Service Desk</a>.
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
+
+                            <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 20px 0;">
+
+                            <p style="font-size: 16px; color: #333333; margin-bottom: 15px;">Dear Approver,</p>
+
+                            <p style="font-size: 16px; color: #333333; margin-bottom: 15px;">
+                                <strong>Reference Number:</strong> {{ $request->reference_number }}
+                            </p>
+
+                            <p style="font-size: 16px; color: #333333; margin-bottom: 15px;">
+                                A new SAP request has been submitted and requires your approval.
+                            </p>
+
+                            <p style="font-size: 16px; color: #333333; margin-bottom: 15px;">
+                                Please review this request and take appropriate action:
+                            </p>
+
+                            <!-- Buttons -->
+                            <div>
+                                <a href="{{ $approvalUrl }}?action=approve" class="button button-approve">Approve Request</a>
+                                <a href="{{ $approvalUrl }}?action=reject" class="button button-reject">Reject Request</a>
+                            </div>
+
+                            <p style="font-size: 16px; color: #333333; margin-top: 30px;">
+                                Thank you.
+                            </p>
+
+                            <p class="body-text" style="font-size: 14px; color: #666666; margin-top: 25px; line-height: 1.5;">
+                                If you encounter any technical issues with this notification or the employee portal, please contact our
+                                <a href="mailto:ict.servicedesk@miescor.ph" class="contact-link">ICT Service Desk</a>.
+                            </p>
                         </td>
                     </tr>
                 </table>
@@ -121,4 +136,4 @@
         </tr>
     </table>
 </body>
-</html> 
+</html>
